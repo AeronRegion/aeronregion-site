@@ -38,9 +38,10 @@ export const worlds: World[] = [
     mc: 'Fabric 1.20.1',
     period: 'Nov 2026',
     description: 'The first pack on the experimental server.',
-    file: 'worlds/Prominence-II.zip',
+    file: 'worlds/28NOV26%20Prominence%20II.rar',
+    size: '9.8 GB',
     packLink: 'https://www.curseforge.com/minecraft/modpacks/prominence-2-hasturian-era',
     image: '/images/worlds/prominence.webp',
-    available: false,
+    available: true,
   },
 ];
