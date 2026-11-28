@@ -5,3 +5,4 @@
 - 2026-11-28: Worlds: Prominence II world is downloadable (worlds/28NOV26 Prominence II.rar on R2, 9.8 GB); intro says .zip or .rar
 - 2026-11-28: Experimental server now All the Mods 10: To the Sky (2.3.0, NeoForge 1.21.1, CurseForge only); Prominence II moved to history; news post
 - 2026-11-28: News: punchier title for the ATM10 Sky post; news lists show a small square picture from each post's cover
+- 2026-11-28: Experimental pack version 2.4.0 (what the server runs)

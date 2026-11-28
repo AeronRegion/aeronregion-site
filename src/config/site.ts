@@ -46,7 +46,7 @@ export const experimental = {
   accessLink: 'https://discord.gg/zC4YKx5sDx',
   current: {
     name: 'All the Mods 10: To the Sky',
-    version: '2.3.0',
+    version: '2.4.0',
     loader: 'NeoForge 1.21.1',
     curseforge: 'https://www.curseforge.com/minecraft/modpacks/all-the-mods-10-sky',
     banner: '/images/packs/atm10-sky-banner.webp',
