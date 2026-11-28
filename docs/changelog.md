@@ -6,3 +6,4 @@
 - 2026-11-28: Experimental server now All the Mods 10: To the Sky (2.3.0, NeoForge 1.21.1, CurseForge only); Prominence II moved to history; news post
 - 2026-11-28: News: punchier title for the ATM10 Sky post; news lists show a small square picture from each post's cover
 - 2026-11-28: Experimental pack version 2.4.0 (what the server runs)
+- 28 NOV 2026: Worlds: All the Mods 10: To the Sky entry (pixel skyblock icon, "Not uploaded yet"). Link previews: og:url/site_name/type + twitter:card summary_large_image; news posts preview their own image.

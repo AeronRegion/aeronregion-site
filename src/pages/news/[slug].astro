@@ -8,7 +8,7 @@ export function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = post;
 ---
-<Base title={post.title} description={post.summary}>
+<Base title={post.title} description={post.summary} image={post.image}>
   <article class="wrap post">
     <p><a href="/news/">Back to news</a></p>
     <h1>{post.title}</h1>

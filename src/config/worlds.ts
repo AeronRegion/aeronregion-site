@@ -32,6 +32,18 @@ export const worlds: World[] = [
     available: false,
   },
   {
+    label: 'All the Mods 10: To the Sky',
+    server: 'Experimental server',
+    pack: 'All the Mods 10: To the Sky 2.4.0',
+    mc: 'NeoForge 1.21.1',
+    period: 'Nov 2026 - now',
+    description: 'Skyblock: one island, one tree. Download goes up when the pack rotates.',
+    file: 'worlds/ATM10%20Sky.zip',
+    packLink: 'https://www.curseforge.com/minecraft/modpacks/all-the-mods-10-sky',
+    image: '/images/worlds/atm10-sky.webp',
+    available: false,
+  },
+  {
     label: 'Prominence™ II: Hasturian Era',
     server: 'Experimental server',
     pack: 'Prominence II: Hasturian Era 4.1.6',
