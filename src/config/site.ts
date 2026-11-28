@@ -41,7 +41,7 @@ export const mainServer = {
 export const experimental = {
   name: 'Experimental',
   ip: 'ar-2.minecraft.best',
-  statusHost: '',                 // add a publicly resolvable address/IP to show the player count
+  statusHost: '170.205.27.143:25565', // Bloom IP: ar-2.minecraft.best doesn't resolve for mcstatus.io
   requestAccess: true,            // shows "Request access" wording; set false if it opens to everyone
   accessLink: 'https://discord.gg/zC4YKx5sDx',
   current: {

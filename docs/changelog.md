@@ -9,3 +9,4 @@
 - 28 NOV 2026: Worlds: All the Mods 10: To the Sky entry (pixel skyblock icon, "Not uploaded yet"). Link previews: og:url/site_name/type + twitter:card summary_large_image; news posts preview their own image.
 - 28 NOV 2026: ATM10 news title: "We're starting over... in the sky (Experimental)".
 - 28 NOV 2026: Top tabs order: Home, News, Battle, Explore, Shop.
+- 28 NOV 2026: Experimental page shows the live player count (pings the Bloom IP; ar-2.minecraft.best doesn't resolve for mcstatus.io).
