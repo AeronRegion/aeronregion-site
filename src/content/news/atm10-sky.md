@@ -1,5 +1,5 @@
 ---
-title: "Experimental server wipe: we're starting over in the sky"
+title: "We're starting over... in the sky (Experimental)"
 date: 2026-11-28
 summary: "Prominence II is done. The experimental server is now All the Mods 10: To the Sky: one island, one tree, and everything else is up to you."
 tag: Server

@@ -7,3 +7,4 @@
 - 2026-11-28: News: punchier title for the ATM10 Sky post; news lists show a small square picture from each post's cover
 - 2026-11-28: Experimental pack version 2.4.0 (what the server runs)
 - 28 NOV 2026: Worlds: All the Mods 10: To the Sky entry (pixel skyblock icon, "Not uploaded yet"). Link previews: og:url/site_name/type + twitter:card summary_large_image; news posts preview their own image.
+- 28 NOV 2026: ATM10 news title: "We're starting over... in the sky (Experimental)".
