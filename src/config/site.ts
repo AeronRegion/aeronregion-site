@@ -45,17 +45,17 @@ export const experimental = {
   requestAccess: true,            // shows "Request access" wording; set false if it opens to everyone
   accessLink: 'https://discord.gg/zC4YKx5sDx',
   current: {
-    name: 'Prominence™ II: Hasturian Era',
-    version: '4.1.6',
-    loader: 'Fabric 1.20.1',
-    modrinth: 'https://modrinth.com/modpack/prominence-2-fabric',
-    curseforge: 'https://www.curseforge.com/minecraft/modpacks/prominence-2-hasturian-era',
-    banner: '/images/packs/prominence-banner.webp',
+    name: 'All the Mods 10: To the Sky',
+    version: '2.3.0',
+    loader: 'NeoForge 1.21.1',
+    curseforge: 'https://www.curseforge.com/minecraft/modpacks/all-the-mods-10-sky',
+    banner: '/images/packs/atm10-sky-banner.webp',
     since: '2026-11',
   },
   pollLink: 'https://discord.gg/zC4YKx5sDx',
   history: [
     // { name: 'Example Pack', version: '1.0', from: '2026-10', to: '2026-11' },
+    { name: 'Prominence™ II: Hasturian Era', version: '4.1.6', from: '2026-11', to: '2026-11' },
   ],
 };
 

@@ -5,6 +5,8 @@ import Icon from '../components/Icon.astro';
 import { experimental, stores } from '../config/site';
 const c = experimental.current;
 const since = new Date(c.since + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+// '2026-11' -> 'Nov 2026'
+const ym = (v: string) => { const [y, m] = String(v).split('-'); return `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m - 1] ?? ''} ${y}`.trim(); };
 ---
 <Base title="Experimental Server" description={`Now playing ${c.name}. A new modpack every month or so, chosen by community vote.`}>
   <section class="now">
@@ -46,7 +48,7 @@ const since = new Date(c.since + '-01T00:00:00Z').toLocaleDateString('en-US', { 
         : (
           <ol class="past">
             {experimental.history.map((h: any) => (
-              <li><strong>{h.name}</strong> <span class="soft">{h.version}, {h.from} to {h.to}</span></li>
+              <li><strong>{h.name}</strong> <span class="soft">{h.version}, {ym(h.from)}{h.to && h.to !== h.from ? ` to ${ym(h.to)}` : ''}</span></li>
             ))}
           </ol>
         )}
