@@ -12,3 +12,4 @@
 - 28 NOV 2026: Experimental page shows the live player count (pings the Bloom IP; ar-2.minecraft.best doesn't resolve for mcstatus.io).
 - 30 NOV 2026: Tournaments: Monotype Scramble 2 (29 Nov 2026, 13 players) is the latest result. News: tournament wrap-ups now go in News (tag Tournament); posts can set imageFit: contain so a bracket cover isn't cropped.
 - 30 NOV 2026: Shop menu lists "Aeron Region" and "Experimental" (the tab already says Shop); footer keeps the full store names.
+- 30 NOV 2026: Short descriptions under every dropdown link; Battle menu links to events.aeronregion.net. Font switched to Segoe UI like ARdex (logo stays Rubik). Dark mode links are pink (maroon was unreadable).

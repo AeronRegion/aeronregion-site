@@ -19,8 +19,8 @@ export const socials = [
 ] as const;
 
 export const stores = [
-  { label: 'Aeron Region Store', href: 'https://hmac.craftingstore.net/' },
-  { label: 'Experimental Store', href: 'https://ar-2.craftingstore.net/' },
+  { label: 'Aeron Region Store', href: 'https://hmac.craftingstore.net/', desc: 'Ranks and perks for the main server' },
+  { label: 'Experimental Store', href: 'https://ar-2.craftingstore.net/', desc: 'For the experimental server' },
 ];
 
 // Main server (home page)
@@ -60,12 +60,19 @@ export const experimental = {
 };
 
 // Top navigation — order here is the order shown. An entry with `items` becomes a dropdown.
-export type NavItem = { label: string; href?: string; items?: { label: string; href: string }[] };
+export type NavItem = { label: string; href?: string; items?: { label: string; href: string; desc?: string }[] };
 export const nav: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'News', href: '/news/' },
-  { label: 'Battle', items: [{ label: 'Gym League', href: '/league/' }, { label: 'Tournaments', href: '/tournaments/' }] },
-  { label: 'Explore', items: [{ label: 'Experimental server', href: '/experimental/' }, { label: 'World downloads', href: '/worlds/' }] },
+  { label: 'Battle', items: [
+    { label: 'Gym League', href: '/league/', desc: 'Monotype gym challenge' },
+    { label: 'Tournaments', href: '/tournaments/', desc: 'Results and past brackets' },
+    { label: 'Events ↗', href: 'https://events.aeronregion.net', desc: 'Sign up, draw and follow live brackets' },
+  ] },
+  { label: 'Explore', items: [
+    { label: 'Experimental server', href: '/experimental/', desc: 'A new modpack every month' },
+    { label: 'World downloads', href: '/worlds/', desc: 'Our past worlds to explore' },
+  ] },
 ];
 // Shown as an outlined button in the top bar, like the "Aeron Region" button on ARdex.
 export const dexLink = { label: 'ARdex', href: 'https://dex.aeronregion.net' };

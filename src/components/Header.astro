@@ -19,7 +19,7 @@ const discord = socials.find((s) => s.icon === 'discord');
       {nav.map((n) => n.items ? (
         <div class="dd">
           <button type="button" aria-haspopup="true" class:list={['link', { active: n.items.some((x) => isActive(x.href)) }]}>{n.label} <Icon name="chevron" size={16} /></button>
-          <div class="menu left">{n.items.map((x) => <a href={x.href} aria-current={isActive(x.href) ? 'page' : undefined}>{x.label}</a>)}</div>
+          <div class="menu left">{n.items.map((x) => <a href={x.href} aria-current={isActive(x.href) ? 'page' : undefined}>{x.label}{x.desc && <small>{x.desc}</small>}</a>)}</div>
         </div>
       ) : (
         <a href={n.href} class:list={['link', { active: isActive(n.href!) }]} aria-current={isActive(n.href!) ? 'page' : undefined}>{n.label}</a>
@@ -27,7 +27,7 @@ const discord = socials.find((s) => s.icon === 'discord');
       <div class="dd">
         <button type="button" aria-haspopup="true" class="link">Shop <Icon name="chevron" size={16} /></button>
         <div class="menu">
-          {stores.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label.replace(/ Store$/, '')}</a>)}
+          {stores.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label.replace(/ Store$/, '')}{s.desc && <small>{s.desc}</small>}</a>)}
         </div>
       </div>
       <button type="button" class="mode" id="mode" aria-label="Switch to dark mode" title="Dark mode"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
@@ -67,7 +67,7 @@ const discord = socials.find((s) => s.icon === 'discord');
 <style>
   .site-header { position: sticky; top: 0; z-index: 50; background: var(--brick-deep); border-bottom: 3px solid #000; }
   .bar { display: flex; align-items: center; justify-content: space-between; height: 56px; width: min(100% - 2.5rem, 1280px); }
-  .brand { display: flex; align-items: center; gap: .55rem; font-family: var(--font-pixel); font-size: 1.45rem; font-weight: 800; text-decoration: none; color: var(--on-brick); white-space: nowrap; }
+  .brand { display: flex; align-items: center; gap: .55rem; font-family: 'Rubik Variable', 'Rubik', system-ui, sans-serif; /* logo text stays Rubik, like ARdex */ font-size: 1.45rem; font-weight: 800; text-decoration: none; color: var(--on-brick); white-space: nowrap; }
   .nav { display: flex; align-items: center; gap: 1.25rem; }
   .link {
     font-family: var(--font-ui); font-weight: 700; font-size: 1.02rem; color: var(--on-brick);
@@ -94,7 +94,9 @@ const discord = socials.find((s) => s.icon === 'discord');
     position: absolute; right: 0; top: 100%; min-width: 220px;
     background: #1d0c10; border: 2px solid #000; padding: .3rem; display: grid;
   }
-  .menu a { padding: .5rem .8rem; text-decoration: none; color: var(--on-brick); font-weight: 600; }
+  .menu a { padding: .5rem .8rem; text-decoration: none; color: var(--on-brick); font-weight: 600; display: grid; line-height: 1.25; }
+  .menu a small { font-weight: 400; font-size: .78rem; color: var(--on-brick-soft); }
+  .menu a:hover small { color: var(--on-brick); }
   .menu.left { right: auto; left: -.8rem; }
   .menu a[aria-current='page'] { color: #fff; box-shadow: inset 3px 0 0 #59c4fb; }
   .menu a:hover { background: var(--brick); outline: 2px solid #fff; outline-offset: -2px; }

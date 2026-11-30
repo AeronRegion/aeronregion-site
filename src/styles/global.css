@@ -85,3 +85,6 @@ html[data-theme='dark'] .block, html[data-theme='dark'] .block:hover { color: #2
 html[data-theme='dark'] { --chip: #3a2d33; }
 /* slide-in animations must not make the page wider than the screen on phones */
 html, body { overflow-x: clip; }
+/* dark mode: plain links in pink (the maroon link color vanishes on the dark page). :where keeps this weaker than nav/band/button styles */
+html[data-theme='dark'] :where(a) { color: var(--blossom); }
+html[data-theme='dark'] :where(a):hover { color: #f6c3d3; }
