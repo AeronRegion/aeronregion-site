@@ -27,7 +27,7 @@ const discord = socials.find((s) => s.icon === 'discord');
       <div class="dd">
         <button type="button" aria-haspopup="true" class="link">Shop <Icon name="chevron" size={16} /></button>
         <div class="menu">
-          {stores.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
+          {stores.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label.replace(/ Store$/, '')}</a>)}
         </div>
       </div>
       <button type="button" class="mode" id="mode" aria-label="Switch to dark mode" title="Dark mode"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
