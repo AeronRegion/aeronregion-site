@@ -30,7 +30,7 @@ Loosely modeled on hermitcraft.com: world downloads, tournaments, server info, n
   - ar-2.craftingstore.net (experimental server)
 - Discord: discord.gg/zC4YKx5sDx
 - YouTube: @AeronRegion
-- Tournaments: Challonge community "ARsmp"
+- Tournaments: Challonge community "ARsmp". New result = entry at top of src/config/tournaments.ts + bracket image in public/images/tournaments/brackets/ + a wrap-up post in src/content/news/ (tag Tournament).
 
 ## Related
 - ARdex lives in its own repo (aeronregion-dex) at dex.aeronregion.net. The main site only links to it (menu label: "ARdex").

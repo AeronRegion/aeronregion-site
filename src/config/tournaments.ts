@@ -33,6 +33,19 @@ export type Tournament = {
 // To add one: copy a block, put it at the top, and drop its bracket image in brackets/.
 export const tournaments: Tournament[] = [
   {
+    name: 'Monotype Scramble 2',
+    date: '2026-11-29',
+    format: 'Single elimination',
+    players: 13,
+    bracket: '/images/tournaments/brackets/2026-11-29-monotype-scramble-2.webp',
+    link: 'https://challonge.com/1tvj3qha',
+    podium: [
+      { place: '1st', player: 'kubfu' },
+      { place: '2nd', player: 'Noibby' },
+      { place: '3rd', player: 'Abdelara & nttn' },
+    ],
+  },
+  {
     name: 'Regionals Draw',
     date: '2026-11-22',
     format: 'Single elimination, 2v2',

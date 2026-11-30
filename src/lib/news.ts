@@ -6,6 +6,7 @@ export type Post = {
   summary: string;
   tag?: string;
   image?: string;
+  imageFit?: 'cover' | 'contain';
   Content: any;
 };
 
@@ -19,6 +20,7 @@ export const posts: Post[] = Object.entries(files)
     summary: mod.frontmatter.summary ?? '',
     tag: mod.frontmatter.tag,
     image: mod.frontmatter.image,
+    imageFit: mod.frontmatter.imageFit,
     Content: mod.Content,
   }))
   .filter((p) => !files[`../content/news/${p.slug}.md`].frontmatter.draft)
