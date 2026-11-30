@@ -67,7 +67,7 @@ export const nav: NavItem[] = [
   { label: 'Battle', items: [
     { label: 'Gym League', href: '/league/', desc: 'Monotype gym challenge' },
     { label: 'Tournaments', href: '/tournaments/', desc: 'Results and past brackets' },
-    { label: 'Events ↗', href: 'https://events.aeronregion.net', desc: 'Sign up, draw and follow live brackets' },
+    { label: 'Events ↗', href: 'https://events.aeronregion.net', desc: 'Community events and tournaments' },
   ] },
   { label: 'Explore', items: [
     { label: 'Experimental server', href: '/experimental/', desc: 'A new modpack every month' },

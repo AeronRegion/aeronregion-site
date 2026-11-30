@@ -31,7 +31,7 @@ const discord = socials.find((s) => s.icon === 'discord');
         </div>
       </div>
       <button type="button" class="mode" id="mode" aria-label="Switch to dark mode" title="Dark mode"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
-      <a href={eventsLink.href} class="outl ev" title="Events: tournament sign-ups, draws and brackets" aria-label="Events"><span class="evi" aria-hidden="true"><Icon name="trophy" size={16} /></span><span class="evl">{eventsLink.label}</span><span class="arr" aria-hidden="true"> ↗</span></a>
+      <a href={eventsLink.href} class="outl ev" title="Events: community events and tournaments" aria-label="Events"><span class="evi" aria-hidden="true"><Icon name="trophy" size={16} /></span><span class="evl">{eventsLink.label}</span><span class="arr" aria-hidden="true"> ↗</span></a>
       <a href={dexLink.href} class="outl">{dexLink.label}<span class="arr" aria-hidden="true"> ↗</span></a>
       {discord && <a href={discord.href} class="block" target="_blank" rel="noopener"><Icon name="discord" size={18} /> <span class="lbl">Discord</span></a>}
     </nav>
