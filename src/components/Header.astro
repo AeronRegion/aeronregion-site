@@ -1,5 +1,5 @@
 ---
-import { site, nav, stores, socials, dexLink } from '../config/site';
+import { site, nav, stores, socials, dexLink, eventsLink } from '../config/site';
 import Icon from './Icon.astro';
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -31,7 +31,8 @@ const discord = socials.find((s) => s.icon === 'discord');
         </div>
       </div>
       <button type="button" class="mode" id="mode" aria-label="Switch to dark mode" title="Dark mode"><span class="moon" aria-hidden="true">☾</span><span class="sun" aria-hidden="true">☀</span></button>
-      <a href={dexLink.href} class="outl">{dexLink.label} <span aria-hidden="true">↗</span></a>
+      <a href={eventsLink.href} class="outl ev" title="Events: tournament sign-ups, draws and brackets" aria-label="Events"><span class="evi" aria-hidden="true"><Icon name="trophy" size={16} /></span><span class="evl">{eventsLink.label}</span><span class="arr" aria-hidden="true"> ↗</span></a>
+      <a href={dexLink.href} class="outl">{dexLink.label}<span class="arr" aria-hidden="true"> ↗</span></a>
       {discord && <a href={discord.href} class="block" target="_blank" rel="noopener"><Icon name="discord" size={18} /> <span class="lbl">Discord</span></a>}
     </nav>
   </div>
@@ -126,12 +127,24 @@ const discord = socials.find((s) => s.icon === 'discord');
     /* the name shrinks instead of running into the buttons (iPhone mini / SE are 360-375px) */
     .brand { font-size: 1.05rem; flex: 1 1 0; min-width: 0; gap: .4rem; }
     .brand :global(img) { width: 30px; height: 30px; }
-    .outl { padding: .3rem .55rem; font-size: .85rem; }
+    .outl { padding: .28rem .45rem; font-size: .8rem; }
+    .outl .arr { display: none; }
+    .ev { display: inline-flex; align-items: center; }
+    .mode { width: 1.9rem; height: 1.9rem; }
+    .bar { column-gap: .35rem; }
     .block .lbl { display: none; }
     .nav > .link, .nav > .dd { margin-right: .3rem; }
     .link, .dd > button { font-size: .84rem; }
   }
+  .evi { display: none; }
+  @media (max-width: 400px) {
+    .ev .evl { display: none; }
+    .ev .evi { display: inline-flex; }
+    .ev { padding-left: .4rem; padding-right: .4rem; }
+  }
   @media (max-width: 380px) {
+    .bar { column-gap: .25rem; width: min(100% - 1.6rem, 1280px); }
+    .ev { padding-left: .3rem; padding-right: .3rem; }
     .brand { font-size: .95rem; }
     .outl { padding: .25rem .45rem; }
     .nav > .link, .nav > .dd { margin-right: .1rem; }

@@ -76,5 +76,7 @@ export const nav: NavItem[] = [
 ];
 // Shown as an outlined button in the top bar, like the "Aeron Region" button on ARdex.
 export const dexLink = { label: 'ARdex', href: 'https://dex.aeronregion.net' };
+// Second outlined button: the tournament site (sign-ups, draws, brackets)
+export const eventsLink = { label: 'Events', href: 'https://events.aeronregion.net' };
 // Every page link, flattened (used by the footer).
 export const navLinks = [...nav.flatMap((n) => n.items ?? [{ label: n.label, href: n.href! }]), dexLink];

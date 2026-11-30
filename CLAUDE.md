@@ -14,7 +14,7 @@ Loosely modeled on hermitcraft.com: world downloads, tournaments, server info, n
 - EDIT existing files. Never rewrite a whole file from scratch.
 - Check the rules below before changing anything. If a request conflicts with one, ask first.
 - After every change: add a line to docs/changelog.md; record design decisions here.
-- Before pushing any visual change: `npm run build && npm run check:mobile` (390px phone check, screenshots in .cache/mobile/). Also look at 360px: the header must keep the name, dark-mode, ARdex and Discord on row 1 and all tabs on row 2.
+- Before pushing any visual change: `npm run build && npm run check:mobile` (390px phone check, screenshots in .cache/mobile/). Also look at 360px: the header must keep the name, dark-mode, Events, ARdex and Discord on row 1 and all tabs on row 2. Events ↗ and ARdex ↗ are outlined buttons; on phones they drop the arrow, and under 400px Events shows a trophy icon (labelled "Events").
 
 ## Design rules
 - Font: Segoe UI (system stack), same as ARdex (Grant, 30 NOV 2026; was Rubik). The logo text "Aeron Region" stays heavy Rubik. Do not switch to Bungee, Chakra Petch, or other "gamer" display fonts.
