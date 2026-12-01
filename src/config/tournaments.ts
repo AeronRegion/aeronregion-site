@@ -3,6 +3,9 @@
 //  Add images to public/images/tournaments/ and list them here.
 // ─────────────────────────────────────────────────────────────
 
+// Brackets now live on events.aeronregion.net (30 NOV 2026).
+// Older events stay on Challonge; their own links still work.
+export const brackets = 'https://events.aeronregion.net';
 export const challonge = 'https://challonge.com/communities/ARsmp';
 
 // Slideshow, shown in this order.
@@ -26,7 +29,7 @@ export type Tournament = {
   playersLabel?: string;   // e.g. 'teams' for team events (default 'players')
   bracket: string;         // image in public/images/tournaments/brackets/
   podium: { place: string; player: string }[];
-  link?: string;           // the event's own Challonge URL, if you have it
+  link?: string;           // the event's own bracket URL (events.aeronregion.net, or Challonge for older events)
 };
 
 // Newest first. The first entry is featured as the latest tournament.

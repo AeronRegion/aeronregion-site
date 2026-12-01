@@ -16,3 +16,4 @@
 - 30 NOV 2026: Header: Events ↗ button (events.aeronregion.net) next to ARdex. On phones: no arrows; under 400px a trophy icon, so the name still fits at 360px.
 - 30 NOV 2026: Events link descriptor made general ("Community events and tournaments").
 - 30 NOV 2026: News: "New: Aeron Region Events" post announcing events.aeronregion.net.
+- 30 NOV 2026: Brackets moved to events.aeronregion.net: Tournaments button "Brackets on AR Events", footer Challonge icon now Events; past results keep their Challonge links.

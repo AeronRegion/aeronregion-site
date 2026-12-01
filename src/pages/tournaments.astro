@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import Slideshow from '../components/Slideshow.astro';
 import Icon from '../components/Icon.astro';
 import { socials } from '../config/site';
-import { challonge, slides, tournaments } from '../config/tournaments';
+import { brackets, slides, tournaments } from '../config/tournaments';
 import { dayMonth, year, toDate } from '../lib/dates';
+const linkLabel = (url: string) => (url.includes('challonge.com') ? 'See it on Challonge' : 'See the bracket');
 const discord = socials.find((s) => s.icon === 'discord')!;
 const [latest, ...past] = tournaments;
 const meta = (t: typeof latest) => `${t.format}, ${t.players} ${t.playersLabel ?? 'players'}`;
@@ -14,7 +15,7 @@ const meta = (t: typeof latest) => `${t.format}, ${t.players} ${t.playersLabel ?
     <h1>Tournaments</h1>
     <p class="intro">Think your team can take the title? Aeron Region runs both community-hosted and official tournaments, with real brackets and prizes on the line. Sign up in Discord and bring your best team.</p>
     <div class="actions">
-      <a class="block" href={challonge} target="_blank" rel="noopener"><Icon name="trophy" size={18} /> Brackets on Challonge</a>
+      <a class="block" href={brackets} target="_blank" rel="noopener"><Icon name="trophy" size={18} /> Brackets on AR Events</a>
       <a class="block stone" href={discord.href} target="_blank" rel="noopener"><Icon name="discord" size={18} /> Sign up in Discord</a>
     </div>
   </section>
@@ -35,7 +36,7 @@ const meta = (t: typeof latest) => `${t.format}, ${t.players} ${t.playersLabel ?
             <li><span class="place">{p.place}</span><span class="player">{p.player}</span></li>
           ))}
         </ol>
-        <a href={latest.link ?? challonge} target="_blank" rel="noopener">See it on Challonge</a>
+        <a href={latest.link ?? brackets} target="_blank" rel="noopener">{linkLabel(latest.link ?? brackets)}</a>
       </div>
       <a class="bracket" href={latest.bracket} target="_blank" rel="noopener" title="Open full size">
         <img src={latest.bracket} alt={`${latest.name} bracket`} loading="lazy" />
@@ -64,7 +65,7 @@ const meta = (t: typeof latest) => `${t.format}, ${t.players} ${t.playersLabel ?
                       <li><span class="place">{p.place}</span><span class="player">{p.player}</span></li>
                     ))}
                   </ol>
-                  {t.link && <a href={t.link} target="_blank" rel="noopener">See it on Challonge</a>}
+                  {t.link && <a href={t.link} target="_blank" rel="noopener">{linkLabel(t.link)}</a>}
                 </div>
                 <a class="bracket" href={t.bracket} target="_blank" rel="noopener" title="Open full size">
                   <img src={t.bracket} alt={`${t.name} bracket`} loading="lazy" />

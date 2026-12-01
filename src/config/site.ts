@@ -15,7 +15,7 @@ export const downloadsBase = 'https://downloads.aeronregion.net';
 export const socials = [
   { label: 'Discord', href: 'https://discord.gg/zC4YKx5sDx', icon: 'discord' },
   { label: 'YouTube', href: 'https://www.youtube.com/@AeronRegion', icon: 'youtube' },
-  { label: 'Challonge', href: 'https://challonge.com/communities/ARsmp', icon: 'trophy' },
+  { label: 'Events', href: 'https://events.aeronregion.net', icon: 'trophy' },
 ] as const;
 
 export const stores = [
