@@ -17,3 +17,4 @@
 - 30 NOV 2026: Events link descriptor made general ("Community events and tournaments").
 - 30 NOV 2026: News: "New: Aeron Region Events" post announcing events.aeronregion.net.
 - 30 NOV 2026: Brackets moved to events.aeronregion.net: Tournaments button "Brackets on AR Events", footer Challonge icon now Events; past results keep their Challonge links.
+- 2026-12-01: Added wrangler.jsonc (not_found_handling: 404-page) so unknown URLs show the 404 page; before, the Worker returned an empty 404 and browsers showed an error page. Docs now say Workers, not Pages

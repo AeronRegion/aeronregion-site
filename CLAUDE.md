@@ -5,7 +5,7 @@ Loosely modeled on hermitcraft.com: world downloads, tournaments, server info, n
 
 ## Stack
 - Repo: AeronRegion/aeronregion-site, Astro site
-- Hosting: Cloudflare Pages (auto-deploys on push to main)
+- Hosting: Cloudflare Workers Builds, worker "aeronregion-site" (auto-deploys on push to main). wrangler.jsonc sets not_found_handling: 404-page; without it unknown URLs return an empty 404
 - World downloads: Cloudflare R2
 - Build: `npm run build` (astro build)
 

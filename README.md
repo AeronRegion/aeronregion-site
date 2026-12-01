@@ -1,6 +1,6 @@
 # aeronregion.net
 
-Static site built with [Astro](https://astro.build), hosted on Cloudflare Pages.
+Static site built with [Astro](https://astro.build), hosted on Cloudflare Workers (static assets, see wrangler.jsonc).
 World downloads are served from Cloudflare R2 at `downloads.aeronregion.net`.
 
 ## Routine updates (no coding)
