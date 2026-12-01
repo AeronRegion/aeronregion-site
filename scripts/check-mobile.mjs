@@ -1,4 +1,4 @@
-// Phone check: opens the built site at iPhone size (390x844) in headless Chrome and fails if anything
+// Phone check: opens the built site at Grant's iPhone size (402x874) in headless Chrome and fails if anything
 // runs off the side of the screen or a table/chart needs sideways scrolling. Screenshots go to .cache/mobile/.
 // Usage: npm run build && npm run check:mobile [-- /extra/page/ ...]
 // Needs Google Chrome or Chromium installed (set CHROME=/path/to/chrome if it isn't found).
@@ -9,7 +9,7 @@ import { existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
 const PAGES = ['/', '/news/', '/tournaments/', '/league/', '/worlds/', '/experimental/', ...process.argv.slice(2)];
-const W = 390, H = 844, PORT = 4499, DBG = 9399;
+const W = 402, H = 874, PORT = 4499, DBG = 9399;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 
 if (!existsSync('dist')) { console.error('No dist/ folder: run npm run build first.'); process.exit(1); }
