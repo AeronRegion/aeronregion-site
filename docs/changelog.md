@@ -21,3 +21,4 @@
 - 05 DEC 2026: News: "Erziika wins the Alphabet Draw Tournament" (bracket from events.aeronregion.net, photos from the #official-events results post); Tournaments page entry added.
 - 05 DEC 2026: Recorded the shared top bar standard (same bar size on all three sites) in CLAUDE.md.
 - 05 DEC 2026: Alphabet Draw 3rd place is Sparklotix only (Grant), in the news post and Tournaments entry.
+- 05 DEC 2026: Top bar buttons line up on all three sites (Grant: "update the tabs so they line up in the same areas like accounts... like the buttons"): dark mode, then Aeron Region / ARdex / Events in that order with fixed widths (142/94/98px on screen; the current site filled, not a link-out), then a 132px right slot (Discord here, the account on ARdex and Events). Same x positions on every site at 1201px and wider; phones hide the current-site button.

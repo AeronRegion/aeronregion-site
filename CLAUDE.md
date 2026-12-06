@@ -15,7 +15,7 @@ Loosely modeled on hermitcraft.com: world downloads, tournaments, server info, n
 - Check the rules below before changing anything. If a request conflicts with one, ask first.
 - After every change: add a line to docs/changelog.md; record design decisions here.
 - Phone checks use Grant's iPhone: 402x874 CSS px (his screenshots are 804x1748 at 2x; Grant, 01 DEC 2026). Test phone interactions too (tap into boxes, open lists), not just page width: a list hidden only on phones passed the width check.
-- Before pushing any visual change: `npm run build && npm run check:mobile` (402px phone check, screenshots in .cache/mobile/). Also look at 360px: the header must keep the name, dark-mode, Events, ARdex and Discord on row 1 and all tabs on row 2. Events ↗ and ARdex ↗ are outlined buttons; on phones they drop the arrow, and under 400px Events shows a trophy icon (labelled "Events").
+- Before pushing any visual change: `npm run build && npm run check:mobile` (402px phone check, screenshots in .cache/mobile/). Also look at 360px: the header must keep the name, dark-mode, ARdex, Events and Discord on row 1 and all tabs on row 2. Events ↗ and ARdex ↗ are outlined buttons; on phones they drop the arrow, and under 400px Events shows a trophy icon (labelled "Events").
 
 ## Design rules
 - Font: Segoe UI (system stack), same as ARdex (Grant, 30 NOV 2026; was Rubik). The logo text "Aeron Region" stays heavy Rubik. Do not switch to Bungee, Chakra Petch, or other "gamer" display fonts.
@@ -24,6 +24,7 @@ Loosely modeled on hermitcraft.com: world downloads, tournaments, server info, n
 
 ## Shared top bar (all three sites)
 - aeronregion.net, dex.aeronregion.net and events.aeronregion.net use the same top bar size on screen so moving between them doesn't jump (Grant, 05 DEC 2026): 56px bar + 3px rule, 1280px wide, logo text Rubik 800 23.2px, tabs 16.32px, outlined buttons 14.72px, dark-mode box 33.6px. Each site links to the other two from the bar. ARdex draws pages 1.3x, so it divides these by --z.
+- Button order is the same everywhere (Grant, 05 DEC 2026): tabs …, dark mode, Aeron Region | ARdex | Events (fixed widths 142 / 94 / 98px on screen, `data-s`; the current site is a filled button), then a 132px right slot (Discord on the main site, the account on ARdex/Events). Phones hide the current site's button. On the main site's phone row 1 that means: name, dark mode, ARdex, Events, Discord.
 
 ## Content rules
 - Main server IP: ar.minecraft.best (src/config/site.ts)
