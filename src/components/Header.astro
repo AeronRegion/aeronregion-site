@@ -3,7 +3,6 @@ import { site, nav, stores, socials, dexLink, eventsLink } from '../config/site'
 import Icon from './Icon.astro';
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
-const discord = socials.find((s) => s.icon === 'discord');
 ---
 <header class="site-header band">
   <div class="wrap bar">
@@ -35,12 +34,46 @@ const discord = socials.find((s) => s.icon === 'discord');
       <a href="/" class="outl cur" data-s="ar" aria-current="true" title="You're on the Aeron Region main website">Aeron Region</a>
       <a href={dexLink.href} class="outl" data-s="dex">{dexLink.label}<span class="arr" aria-hidden="true"> ↗</span></a>
       <a href={eventsLink.href} class="outl ev" data-s="ev" title="Events: community events and tournaments" aria-label="Events"><span class="evi" aria-hidden="true"><Icon name="trophy" size={16} /></span><span class="evl">{eventsLink.label}</span><span class="arr" aria-hidden="true"> ↗</span></a>
-      <span class="rslot">{discord && <a href={discord.href} class="block" target="_blank" rel="noopener"><Icon name="discord" size={18} /> <span class="lbl">Discord</span></a>}</span>
+      {/* Account (same Aeron Region account as Events and ARdex; menu filled in by the script below). Discord stays in the footer. */}
+      <div class="rslot"><div class="dd acct" id="acct">
+        <button type="button" aria-haspopup="true" class="link acb" aria-label="Sign in"><svg class="pi" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="5" r="3" fill="currentColor"/><path d="M2 15c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z" fill="currentColor"/></svg><img class="av-h" alt="" width="24" height="24" hidden /><span class="un">Sign in</span><span class="car" aria-hidden="true">▾</span></button>
+        <div class="menu amenu" id="amenu"><p>One Aeron Region account for Events, ARdex and aeronregion.net.</p><a data-p="google" href="https://events.aeronregion.net/auth/google">Sign in with Google</a><a data-p="discord" href="https://events.aeronregion.net/auth/discord">Sign in with Discord</a></div>
+      </div></div>
     </nav>
   </div>
 </header>
 
 <script>
+  // Account menu: the Aeron Region account lives on events.aeronregion.net (same site, so its sign-in cookie is sent)
+  {
+    const API = /aeronregion\.net$/.test(location.hostname) ? 'https://events.aeronregion.net' : (() => { try { return localStorage.getItem('ar-api') || 'https://events.aeronregion.net'; } catch { return 'https://events.aeronregion.net'; } })();
+    const acct = document.getElementById('acct')!, menu = document.getElementById('amenu')!, un = acct.querySelector<HTMLElement>('.un')!, av = acct.querySelector<HTMLImageElement>('.av-h')!, pi = acct.querySelector<SVGElement>('.pi')!;
+    av.onerror = () => { av.hidden = true; pi.style.display = ''; };
+    const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const G = '<svg viewBox="0 0 48 48" width="16" height="16" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+    const D = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#5865F2" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>';
+    type U = { name: string; ign: string | null } | null;
+    const draw = (u: U) => {
+      const next = encodeURIComponent(location.href);
+      un.textContent = u ? u.name : 'Sign in';
+      acct.querySelector('button')!.setAttribute('aria-label', u ? `Account: ${u.name}` : 'Sign in');
+      if (u?.ign) { av.src = `https://mc-heads.net/avatar/${encodeURIComponent(u.ign)}/48`; av.hidden = false; pi.style.display = 'none'; } else { av.hidden = true; pi.style.display = ''; }
+      menu.innerHTML = u
+        ? `<p>Signed in as <b>${esc(u.name)}</b>${u.ign && u.ign !== u.name ? ` <i>(${esc(u.ign)})</i>` : ''}.</p><a href="${API}/account">Account</a><a href="${API}/">My events</a><a href="https://dex.aeronregion.net/team/">My ARdex teams</a><button type="button" id="asignout">Sign out</button>`
+        : `<p>One Aeron Region account for Events, ARdex and aeronregion.net.</p><a href="${API}/auth/google?next=${next}">${G}Sign in with Google</a><a href="${API}/auth/discord?next=${next}">${D}Sign in with Discord</a>`;
+    };
+    let cached: U = null; try { cached = JSON.parse(sessionStorage.getItem('ar-acct') || 'null'); } catch {}
+    draw(cached);
+    fetch(`${API}/api/dex/me`, { credentials: 'include' }).then((r) => (r.ok ? r.json() : { user: null })).then((d) => {
+      const u: U = d.user ? { name: d.user.name, ign: d.user.ign ?? null } : null;
+      try { sessionStorage.setItem('ar-acct', JSON.stringify(u)); } catch {}
+      draw(u);
+    }).catch(() => {});
+    menu.addEventListener('click', (e) => {
+      if (!(e.target as HTMLElement).closest('#asignout')) return;
+      fetch(`${API}/api/dex/signout`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(() => {}).finally(() => { try { sessionStorage.removeItem('ar-acct'); } catch {} draw(null); });
+    });
+  }
   const setTheme = (t: string) => {
     document.documentElement.dataset.theme = t;
     try { localStorage.setItem('theme', t); } catch {}
@@ -92,7 +125,22 @@ const discord = socials.find((s) => s.icon === 'discord');
   .outl:focus-visible { outline: 2px solid #59c4fb; outline-offset: 1px; }
   /* shared top bar: the current site's button is filled; the right slot (Discord here, the account on ARdex/Events) is one fixed width so the buttons sit in the same spot on every site */
   .outl.cur { background: var(--brick); color: #fff; cursor: default; }
-  .rslot { display: flex; justify-content: flex-end; width: 132px; }
+  .rslot { display: flex; justify-content: flex-start; width: 132px; }
+  /* account button: person icon (signed out) or Minecraft head, name, chevron; same as Events and ARdex */
+  .acct > .acb { display: inline-flex; align-items: center; justify-content: flex-start; gap: .4rem; width: auto; max-width: 132px; }
+  .acct .car { font-size: .7em; opacity: .75; }
+  .acct > .acb:active { box-shadow: inset 0 1px 3px rgb(0 0 0 / .35); }
+  .acct > .acb:focus-visible { outline: 2px solid #59c4fb; outline-offset: 1px; }
+  .av-h[hidden] { display: none !important; }
+  .acct .un { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .acct .pi { flex: none; }
+  .av-h { width: 24px; height: 24px; border: 2px solid #000; image-rendering: pixelated; flex: none; }
+  .amenu { left: auto; right: 0; min-width: 250px !important; }
+  .amenu :global(p) { margin: .35rem .8rem .45rem; color: var(--on-brick-soft); font-size: .82rem; white-space: normal; max-width: 15rem; }
+  .amenu :global(a) { display: flex !important; align-items: center; gap: .55rem; padding: .5rem .8rem; text-decoration: none; color: var(--on-brick); font-weight: 600; line-height: 1.25; white-space: nowrap; }
+  .amenu :global(a:hover), .amenu :global(a:focus-visible) { background: var(--brick); outline: 2px solid #fff; outline-offset: -2px; color: #fff; }
+  .amenu :global(button) { all: unset; display: flex; padding: .5rem .8rem; color: var(--on-brick); font-weight: 600; cursor: pointer; }
+  .amenu :global(button:hover), .amenu :global(button:focus-visible) { background: var(--brick); outline: 2px solid #fff; outline-offset: -2px; }
   @media (min-width: 1201px) { [data-s] { display: inline-flex; align-items: center; justify-content: center; column-gap: .25em; box-sizing: border-box; white-space: nowrap; } [data-s="ar"] { width: 142px; } [data-s="dex"] { width: 94px; } [data-s="ev"] { width: 98px; } }
   .mode { background: none; border: 2px solid var(--brick); color: var(--on-brick); font-size: 1rem; line-height: 1; width: 2.1rem; height: 2.1rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
   .mode:hover { background: var(--brick); }
@@ -122,6 +170,9 @@ const discord = socials.find((s) => s.icon === 'discord');
     .mode, .outl, .block { order: 1; }
     .rslot { display: contents; }
     .outl.cur { display: none; }
+    .acct { order: 1; }
+    .acct > .acb { height: 40px; }
+    .acct > .menu { left: auto; right: 0; }
     .block { padding: .35rem .55rem; font-size: .9rem; }
     .nav > .link, .nav > .dd { order: 3; }
     /* line break between row 1 (logo + buttons) and row 2 (tabs) */
@@ -143,6 +194,7 @@ const discord = socials.find((s) => s.icon === 'discord');
     .mode { width: 1.9rem; height: 1.9rem; }
     .bar { column-gap: .35rem; }
     .block .lbl { display: none; }
+    .acct .un, .acct .car { display: none; }
     .nav > .link, .nav > .dd { margin-right: .3rem; }
     .link, .dd > button { font-size: .84rem; }
   }
