@@ -36,6 +36,19 @@ export type Tournament = {
 // To add one: copy a block, put it at the top, and drop its bracket image in brackets/.
 export const tournaments: Tournament[] = [
   {
+    name: 'Alphabet Draw Tournament',
+    date: '2026-12-05',
+    format: 'Single elimination, VGC doubles (bring 6 pick 4)',
+    players: 17,
+    bracket: '/images/tournaments/brackets/2026-12-05-alphabet-draw.webp',
+    link: 'https://events.aeronregion.net/e/alphabet-draw/bracket',
+    podium: [
+      { place: '1st', player: 'Erziika' },
+      { place: '2nd', player: 'Kubfu' },
+      { place: '3rd', player: 'Sparklotix & Astolfo_0OC' },
+    ],
+  },
+  {
     name: 'Monotype Scramble 2',
     date: '2026-11-29',
     format: 'Single elimination',

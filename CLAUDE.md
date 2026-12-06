@@ -22,6 +22,9 @@ Loosely modeled on hermitcraft.com: world downloads, tournaments, server info, n
 - The site must NOT look AI-built. Avoid generic gradients, emoji headers, templated hero sections.
 - A human designer helps with graphics. Don't replace their assets without asking.
 
+## Shared top bar (all three sites)
+- aeronregion.net, dex.aeronregion.net and events.aeronregion.net use the same top bar size on screen so moving between them doesn't jump (Grant, 05 DEC 2026): 56px bar + 3px rule, 1280px wide, logo text Rubik 800 23.2px, tabs 16.32px, outlined buttons 14.72px, dark-mode box 33.6px. Each site links to the other two from the bar. ARdex draws pages 1.3x, so it divides these by --z.
+
 ## Content rules
 - Main server IP: ar.minecraft.best (src/config/site.ts)
 - Experimental server: ar-2.minecraft.best. Request access via Discord only.
