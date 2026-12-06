@@ -20,3 +20,4 @@
 - 01 DEC 2026: Added wrangler.jsonc (not_found_handling: 404-page) so unknown URLs show the 404 page; before, the Worker returned an empty 404 and browsers showed an error page. Docs now say Workers, not Pages
 - 05 DEC 2026: News: "Erziika wins the Alphabet Draw Tournament" (bracket from events.aeronregion.net, photos from the #official-events results post); Tournaments page entry added.
 - 05 DEC 2026: Recorded the shared top bar standard (same bar size on all three sites) in CLAUDE.md.
+- 05 DEC 2026: Alphabet Draw 3rd place is Sparklotix only (Grant), in the news post and Tournaments entry.

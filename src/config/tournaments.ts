@@ -45,7 +45,7 @@ export const tournaments: Tournament[] = [
     podium: [
       { place: '1st', player: 'Erziika' },
       { place: '2nd', player: 'Kubfu' },
-      { place: '3rd', player: 'Sparklotix & Astolfo_0OC' },
+      { place: '3rd', player: 'Sparklotix' },
     ],
   },
   {

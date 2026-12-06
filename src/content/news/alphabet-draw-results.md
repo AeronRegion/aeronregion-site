@@ -13,7 +13,7 @@ The Alphabet Draw Tournament wrapped up on Saturday, 05 Dec. Sign-ups, draws, te
 
 1. **Erziika** (U H)
 2. **Kubfu** (I A)
-3. **Sparklotix** (T C) and **Astolfo_0OC** (B U)
+3. **Sparklotix** (T C)
 
 ![The podium: Erziika, Kubfu and Sparklotix](/images/tournaments/podium-alphabet-draw.webp)
 
