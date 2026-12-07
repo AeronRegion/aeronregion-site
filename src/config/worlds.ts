@@ -34,7 +34,7 @@ export const worlds: World[] = [
   {
     label: 'All the Mods 10: To the Sky',
     server: 'Experimental server',
-    pack: 'All the Mods 10: To the Sky 2.4.0',
+    pack: 'All the Mods 10: To the Sky 2.5.0',
     mc: 'NeoForge 1.21.1',
     period: 'Nov 2026 - now',
     description: 'Skyblock: one island, one tree. Download goes up when the pack rotates.',
