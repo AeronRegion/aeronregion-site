@@ -1,0 +1,31 @@
+---
+title: "Two tournaments this week: Little Cup and Doubles UU"
+date: 2026-12-07
+summary: "A Little Cup tournament on Wednesday, 09 Dec, then an official Doubles UU tournament on Saturday, 12 Dec. Sign-ups are open on AR Events."
+tag: Tournament
+image: /images/tournaments/arena-stands.webp
+---
+
+Two brackets this week, and sign-ups for both are open now on [AR Events](https://events.aeronregion.net).
+
+**AR Little Cup: Wednesday, 09 Dec**
+
+You asked for a Little Cup tournament, so here it is: singles, 6v6, Smogon LC rules, with a few extra bans listed on the event page. Sign-ups close at 5:00 PM CST and the first round starts at 6:00 PM CST.
+
+- 1st: 100m CobbleDollars + 3 Gold Caps
+- 2nd: 50m CobbleDollars + 2 Gold Caps
+- 3rd: 20m CobbleDollars + 3 Silver Caps
+
+[Sign up for the Little Cup](https://events.aeronregion.net/e/ar-little-cup)
+
+**Official Doubles UU Tournament: Saturday, 12 Dec**
+
+Doubles, 6v6, Smogon Doubles UU rules. Sign-ups close at 11:00 AM CST and play starts at 1:00 PM CST. Be ready when your match is called: after 5 minutes it's a forfeit.
+
+- 1st: $50 store credit + 250M CobbleDollars
+- 2nd: $15 store credit + 100M CobbleDollars
+- 3rd: $5 store credit + 25M CobbleDollars
+
+[Sign up for Doubles UU](https://events.aeronregion.net/e/test-2)
+
+The event pages show every time in your own time zone, along with the full ban lists. Questions go to Boodiflake in [Discord](https://discord.gg/zC4YKx5sDx). Results will be posted here and on the [Tournaments](/tournaments/) page.
