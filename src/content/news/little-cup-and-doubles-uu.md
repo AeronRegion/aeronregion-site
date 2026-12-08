@@ -10,7 +10,7 @@ Two brackets this week, and sign-ups for both are open now on [AR Events](https:
 
 **AR Little Cup: Wednesday, 09 Dec**
 
-You asked for a Little Cup tournament, so here it is: singles, 6v6, Smogon LC rules, with extra bans listed on the event page. Sleep Clause applies (only one of your opponent's Pokémon asleep at a time), and no gimmicks. Sign-ups close at 5:00 PM CST and the first round starts at 6:00 PM CST.
+Little Cup keeps getting votes in the polls, so here is a quick midweek one: singles, 6v6, Smogon LC rules, with extra bans listed on the event page. Sleep Clause applies (only one of your opponent's Pokémon asleep at a time), and no gimmicks. Sign-ups close at 5:00 PM CST and the first round starts at 6:00 PM CST.
 
 - 1st: 100M CobbleDollars + 3 Gold Caps
 - 2nd: 50M CobbleDollars + 2 Gold Caps
