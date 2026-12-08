@@ -10,7 +10,7 @@ Two brackets this week, and sign-ups for both are open now on [AR Events](https:
 
 **AR Little Cup: Wednesday, 09 Dec**
 
-You asked for a Little Cup tournament, so here it is: singles, 6v6, Smogon LC rules, with extra bans listed on the event page. Sign-ups close at 5:00 PM CST and the first round starts at 6:00 PM CST.
+You asked for a Little Cup tournament, so here it is: singles, 6v6, Smogon LC rules, with extra bans listed on the event page. Sleep Clause applies (only one of your opponent's Pokémon asleep at a time), and no gimmicks. Sign-ups close at 5:00 PM CST and the first round starts at 6:00 PM CST.
 
 - 1st: 100M CobbleDollars + 3 Gold Caps
 - 2nd: 50M CobbleDollars + 2 Gold Caps
@@ -20,7 +20,7 @@ You asked for a Little Cup tournament, so here it is: singles, 6v6, Smogon LC ru
 
 **Official Doubles UU Tournament: Saturday, 12 Dec**
 
-Doubles, 6v6, Smogon Doubles UU rules. Sign-ups close at 11:00 AM CST and play starts at 1:00 PM CST. Be ready when your match is called: after 5 minutes it's a forfeit.
+Doubles, 6v6, Smogon Doubles UU rules. Megas Smogon rates above UU (such as Mega Gengar, Mega Garchomp and Mega Scizor) are out, as are Mega Floette and Eternal Flower Floette; regular Floette is fine. Older Pokémon that aren't in Scarlet & Violet are allowed if Smogon's National Dex rates them UU or lower. The full list is on the event page. Sign-ups close at 11:00 AM CST and play starts at 1:00 PM CST. Be ready when your match is called: after 5 minutes it's a forfeit.
 
 - 1st: $50 store credit + 250M CobbleDollars
 - 2nd: $15 store credit + 100M CobbleDollars
