@@ -25,3 +25,5 @@
 - 05 DEC 2026: Header: the Discord button became a Sign in menu (same Aeron Region account as Events and ARdex: Google / Discord, then Account, My events, My ARdex teams, Sign out; Minecraft head when signed in), so the right corner matches the other two sites. Discord stays in the footer. The account sits 20px after the Events button, the same gap as between the other boxes.
 - 07 DEC 2026: Experimental pack version 2.5.0 (ATM10 Sky update, released 03 DEC 2026; Grant asked to update) in site.ts and the Worlds entry. The 28 NOV launch post keeps 2.4.0.
 - 08 DEC 2026: Main server pack Cobbleverse 1.8.1 (released 27 NOV 2026) in site.ts and the Worlds entry.
+
+- 2026-12-08: Winter theme (01 DEC to 06 JAN, automatic): Santa hat on the Wooper logo and favicons, pixel snow with a footer 'Turn snow off' button; off for reduced motion. public/winter.js is the same file on the main site, ARdex and Events. Preview any time with ?winter=1
