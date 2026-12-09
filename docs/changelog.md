@@ -1,6 +1,5 @@
 # Changelog
 
-- 2026-12-09: Robustness pass: news thumbnails use 144px copies (home page 620 KB to 215 KB); 44px tap areas on header tabs, ARdex/Events buttons, account, server IP button and block buttons (no visual change); security headers in _headers (nosniff, referrer policy, SAMEORIGIN, permissions policy, HSTS); snow button is a 44px target
 - 2026-11-26: Added CLAUDE.md with working rules and locked decisions; started docs/
 - 2026-11-27: Phones: header name shrinks instead of overlapping the buttons (360-375px screens), tabs stay on one row; League: Champion alone, Elite Four two per row, E4 badge squares on their own line; pages can't scroll sideways
 - 2026-11-28: Worlds: Prominence II world is downloadable (worlds/28NOV26 Prominence II.rar on R2, 9.8 GB); intro says .zip or .rar
@@ -38,3 +37,4 @@
 - 2026-12-09: Tournaments: "Sign up on AR Events" (events.aeronregion.net) is the primary button, Discord is for news. Dates zero-padded "07 NOV 2026" everywhere (news posts too, experimental "NOV 2026"). Winner spelled "Kubfu" everywhere, as on AR Events.
 - 2026-12-09: SEO/speed: unique home title and descriptions, canonical, robots.txt, sitemap.xml, noindex 404 with links, _headers caching, latin font preload. A11y: skip link, 44px tap areas (dark mode, slideshow dots, footer), slideshow dots no longer a fake tablist, contrast of "Current" chip and disabled buttons.
 - 2026-12-09 (overhaul 6, cross-site consistency): headings h1/h2 now Rubik 700 (was Segoe 800); footer link row (Aeron Region, ARdex, AR Events, Discord, Privacy, Terms).
+- 2026-12-09: Robustness pass: news thumbnails use 144px copies (home page 620 KB to 215 KB); 44px tap areas on header tabs, ARdex/Events buttons, account, server IP button and block buttons (no visual change); security headers in _headers (nosniff, referrer policy, SAMEORIGIN, permissions policy, HSTS); snow button is a 44px target
