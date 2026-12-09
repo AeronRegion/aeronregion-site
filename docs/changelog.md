@@ -39,3 +39,4 @@
 - 2026-12-09 (overhaul 6, cross-site consistency): headings h1/h2 now Rubik 700 (was Segoe 800); footer link row (Aeron Region, ARdex, AR Events, Discord, Privacy, Terms).
 - 2026-12-09: Robustness pass: news thumbnails use 144px copies (home page 620 KB to 215 KB); 44px tap areas on header tabs, ARdex/Events buttons, account, server IP button and block buttons (no visual change); security headers in _headers (nosniff, referrer policy, SAMEORIGIN, permissions policy, HSTS); snow button is a 44px target
 - 2026-12-09: Gym League: Season 2 battle log updated from the S2 Battle Log sheet through 08 DEC 2026 (26 new battles; the 17 NOV Coblettt line was replaced by Mclovin per the sheet); standings update from it
+- 2026-12-09: Gym League: earned badge squares grow slightly on hover/tap and show a label with the type (e.g. "Poison badge", "Elite Four 2")

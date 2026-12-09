@@ -110,17 +110,20 @@ const ranked = [...season.standings].sort((x, y) =>
               {gyms.map((gy) => (
                 <span class:list={['pip', { on: c.badges.includes(gy.ign) }]}
                   style={`--c:${typeColors[gy.type] ?? typeColors.theme}`}
-                  title={`${gy.type}: ${gy.ign}`}></span>
+                  title={`${gy.type}: ${gy.ign}`}
+                  data-tip={c.badges.includes(gy.ign) ? `${gy.type} badge` : undefined}
+                  tabindex={c.badges.includes(gy.ign) ? 0 : undefined}></span>
               ))}
               <span class="sep"></span>
-              {[0, 1, 2, 3].map((k) => <span class:list={['pip e4', { on: (c.e4 ?? 0) > k }]} title={`Elite Four ${k + 1}`}></span>)}
+              {[0, 1, 2, 3].map((k) => <span class:list={['pip e4', { on: (c.e4 ?? 0) > k }]} title={`Elite Four ${k + 1}`}
+                data-tip={(c.e4 ?? 0) > k ? `Elite Four ${k + 1}` : undefined} tabindex={(c.e4 ?? 0) > k ? 0 : undefined}></span>)}
             </div>
             <div class="count"><strong>{c.badges.length}</strong>/{total}</div>
             <div class="where">{stage(c)}</div>
           </div>
         ))}
       </div>
-      <p class="soft legend">Each square is a gym badge, colored by type when earned. The last four are the Elite Four.</p>
+      <p class="soft legend">Each square is a gym badge, colored by type when earned; hover or tap one to see its type. The last four are the Elite Four.</p>
     </section>
   )}
 
@@ -252,6 +255,14 @@ const ranked = [...season.standings].sort((x, y) =>
   .pip { width: 16px; height: 16px; border: 2px solid rgb(46 26 32 / .35); background: transparent; }
   .pip.on { background: var(--c); border-color: var(--ink); }
   .pip.e4.on { background: var(--blossom); }
+  .pip { position: relative; transition: transform .15s ease; }
+  .pip.on:hover, .pip.on:focus-visible { transform: scale(1.18); z-index: 3; outline: none; }
+  .pip[data-tip]:hover::after, .pip[data-tip]:focus-visible::after {
+    content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: #fff; font-family: var(--font-ui); font-size: .75rem; font-weight: 600;
+    line-height: 1; padding: .3rem .5rem; white-space: nowrap; pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) { .pip { transition: none; } .pip.on:hover { transform: none; } }
   .sep { width: 8px; }
   .count { font-family: var(--font-ui); }
   .count strong { font-size: 1.2rem; }
