@@ -111,6 +111,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     height: 56px; padding: 0 .1rem; border-bottom: 3px solid transparent; margin-bottom: -3px;
   }
   .link::-webkit-details-marker { display: none; }
+  /* 44px tap areas without changing the look (robustness pass, 09 DEC 2026) */
+  .link, .outl, .acct > .acb { position: relative; }
+  .link::after { content: ''; position: absolute; inset: -2px 0; }
+  .outl::after { content: ''; position: absolute; inset: -6px -3px; }
+  .acct > .acb::after { content: ''; position: absolute; inset: -2px 0; }
   .link:hover { color: #fff; }
   .link.active { color: #fff; border-bottom-color: #59c4fb; }
   .dd { position: relative; }

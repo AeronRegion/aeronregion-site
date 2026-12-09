@@ -1,6 +1,9 @@
 ---
 import { type Post } from '../lib/news';
 import { dayMonth, year } from '../lib/dates';
+import { existsSync } from 'node:fs';
+// 144px copies (public/images/thumbs/) so a 44-72px thumbnail never downloads the full picture
+const thumb = (src: string) => { const t = '/images/thumbs/' + src.split('/').pop()!.replace('.webp', '-144.webp'); return existsSync('public' + t) ? t : src; };
 const { posts } = Astro.props as { posts: Post[] };
 ---
 <ol class="news">
@@ -11,7 +14,7 @@ const { posts } = Astro.props as { posts: Post[] };
         <span class="y">{year(p.date)}</span>
       </time>
       <div class="body">
-        {p.image && <a class="thumb" href={`/news/${p.slug}/`} tabindex="-1" aria-hidden="true"><img src={p.image} alt="" width="72" height="72" loading="lazy" /></a>}
+        {p.image && <a class="thumb" href={`/news/${p.slug}/`} tabindex="-1" aria-hidden="true"><img src={thumb(p.image)} alt="" width="72" height="72" loading="lazy" /></a>}
         <h3><a href={`/news/${p.slug}/`}>{p.title}</a></h3>
         {p.summary && <p class="soft">{p.summary}</p>}
         {p.tag && <span class="tag">{p.tag}</span>}

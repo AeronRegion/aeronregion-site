@@ -52,7 +52,7 @@ p { margin: 0 0 1em; }
 .block {
   display: inline-flex; align-items: center; gap: .55rem;
   font-family: var(--font-ui); font-size: 1.05rem; font-weight: 700;
-  padding: .6rem 1.15rem;
+  padding: .6rem 1.15rem; min-height: 44px;
   color: var(--ink); background: var(--blossom);
   border: 2px solid var(--ink);
   box-shadow: inset 3px 3px 0 rgb(255 255 255 / .45), inset -3px -3px 0 rgb(0 0 0 / .22);

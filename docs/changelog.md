@@ -1,5 +1,6 @@
 # Changelog
 
+- 2026-12-09: Robustness pass: news thumbnails use 144px copies (home page 620 KB to 215 KB); 44px tap areas on header tabs, ARdex/Events buttons, account, server IP button and block buttons (no visual change); security headers in _headers (nosniff, referrer policy, SAMEORIGIN, permissions policy, HSTS); snow button is a 44px target
 - 2026-11-26: Added CLAUDE.md with working rules and locked decisions; started docs/
 - 2026-11-27: Phones: header name shrinks instead of overlapping the buttons (360-375px screens), tabs stay on one row; League: Champion alone, Elite Four two per row, E4 badge squares on their own line; pages can't scroll sideways
 - 2026-11-28: Worlds: Prominence II world is downloadable (worlds/28NOV26 Prominence II.rar on R2, 9.8 GB); intro says .zip or .rar
