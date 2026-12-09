@@ -20,7 +20,7 @@ a { color: var(--brick); text-decoration-thickness: 2px; text-underline-offset: 
 a:hover { color: var(--ink); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-h1, h2 { font-family: var(--font-pixel); font-weight: 800; line-height: 1.05; margin: 0 0 .55em; letter-spacing: 0; }
+h1, h2 { font-family: var(--font-pixel); font-weight: 700; line-height: 1.05; margin: 0 0 .55em; letter-spacing: 0; }
 h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); }
 h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
 h3 { font-family: var(--font-ui); font-weight: 700; font-size: 1.3rem; line-height: 1.25; margin: 0 0 .5em; }
@@ -52,7 +52,7 @@ p { margin: 0 0 1em; }
 .block {
   display: inline-flex; align-items: center; gap: .55rem;
   font-family: var(--font-ui); font-size: 1.05rem; font-weight: 700;
-  padding: .6rem 1.15rem;
+  padding: .6rem 1.15rem; min-height: 44px;
   color: var(--ink); background: var(--blossom);
   border: 2px solid var(--ink);
   box-shadow: inset 3px 3px 0 rgb(255 255 255 / .45), inset -3px -3px 0 rgb(0 0 0 / .22);
@@ -62,7 +62,7 @@ p { margin: 0 0 1em; }
 .block:active { box-shadow: inset -3px -3px 0 rgb(255 255 255 / .35), inset 3px 3px 0 rgb(0 0 0 / .25); }
 .block.stone { background: #b9aaa6; }
 .block.stone:hover { background: #cbbdb9; }
-.block[aria-disabled='true'] { background: #6f6361; color: #e2d8d6; pointer-events: none; box-shadow: none; }
+.block[aria-disabled='true'], html[data-theme='dark'] .block[aria-disabled='true'] { background: #5e5250; color: #f6eeec; pointer-events: none; box-shadow: none; }
 
 .band { background: var(--brick); color: var(--on-brick); }
 .band a:not(.block) { color: var(--on-brick); }
@@ -88,3 +88,9 @@ html, body { overflow-x: clip; }
 /* dark mode: plain links in pink (the maroon link color vanishes on the dark page). :where keeps this weaker than nav/band/button styles */
 html[data-theme='dark'] :where(a) { color: var(--blossom); }
 html[data-theme='dark'] :where(a):hover { color: #f6c3d3; }
+
+/* skip link: first tab stop, visible only when focused */
+.skip { position: absolute; left: .5rem; top: -4rem; z-index: 100; background: var(--ink); color: var(--petal); padding: .6rem 1rem; font-family: var(--font-ui); font-weight: 700; text-decoration: none; }
+.skip:focus { top: .5rem; color: var(--petal); }
+html[data-theme='dark'] .skip, html[data-theme='dark'] .skip:focus { color: #1c1417; background: #f1e3e1; }
+main:focus { outline: none; }

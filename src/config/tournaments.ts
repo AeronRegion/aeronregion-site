@@ -56,7 +56,7 @@ export const tournaments: Tournament[] = [
     bracket: '/images/tournaments/brackets/2026-11-29-monotype-scramble-2.webp',
     link: 'https://challonge.com/1tvj3qha',
     podium: [
-      { place: '1st', player: 'kubfu' },
+      { place: '1st', player: 'Kubfu' },
       { place: '2nd', player: 'Noibby' },
       { place: '3rd', player: 'Abdelara & nttn' },
     ],

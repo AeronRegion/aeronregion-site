@@ -3,34 +3,55 @@ import Base from '../layouts/Base.astro';
 import ServerStatus from '../components/ServerStatus.astro';
 import NewsList from '../components/NewsList.astro';
 import Icon from '../components/Icon.astro';
-import { site, mainServer, socials, stores, experimental } from '../config/site';
+import { site, mainServer, socials, stores } from '../config/site';
 import { posts } from '../lib/news';
 const latest = posts.slice(0, 4);
 const discord = socials.find((s) => s.icon === 'discord')!;
 ---
-<Base>
-  <!-- HERO: the community screenshot, with the name floating above the crowd like a nametag. -->
-  <section class="hero">
-    <img class="shot" src="/images/hero.webp" alt="Aeron Region players gathered in the cherry-blossom town" fetchpriority="high" />
+<Base title="Cobbleverse Minecraft server and community" raw description={`Aeron Region is a Cobblemon and Cobbleverse Minecraft community: join the server at ${mainServer.ip}, play in the gym league and tournaments, and download past worlds.`}>
+  <!-- HERO: the community screenshot, with the name floating above the crowd like a nametag. The join path sits on the picture so it is visible without scrolling. -->
+  <section class="hero" id="join">
+    <img class="shot" src="/images/hero-960.webp" srcset="/images/hero-960.webp 960w, /images/hero-1280.webp 1280w, /images/hero.webp 1920w" sizes="100vw" width="1920" height="1017" alt="Aeron Region players gathered in the cherry-blossom town" fetchpriority="high" decoding="async" />
     <div class="dock">
       <div class="wrap">
         <h1 class="title"><span class="nametag">{site.name}</span></h1>
         <p class="sub"><span class="nametag">{site.tagline}</span></p>
       </div>
-      <div class="wrap dock-inner">
-        <ServerStatus ip={mainServer.ip} statusHost={mainServer.statusHost} />
-        <div class="actions">
-          <a class="block" href={discord.href} target="_blank" rel="noopener"><Icon name="discord" size={18} /> Join the Discord</a>
-          <a class="block stone" href={stores[0].href} target="_blank" rel="noopener"><Icon name="cart" size={18} /> Store</a>
-        </div>
+      <div class="wrap">
+        <ol class="steps" aria-label="How to join">
+          <li>
+            <span class="n" aria-hidden="true">1</span>
+            <div><strong>Get the modpack</strong>
+              <span class="row">
+                <a href={mainServer.modrinth} target="_blank" rel="noopener">Modrinth</a>
+                <a href={mainServer.curseforge} target="_blank" rel="noopener">CurseForge</a>
+                <span class="ver">{mainServer.pack} {mainServer.packVersion}, {mainServer.loader}</span>
+              </span>
+            </div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">2</span>
+            <div><strong>Add the server</strong>
+              <ServerStatus ip={mainServer.ip} statusHost={mainServer.statusHost} />
+            </div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">3</span>
+            <div><strong>Say hi in Discord</strong>
+              <span class="row"><a class="block" href={discord.href} target="_blank" rel="noopener"><Icon name="discord" size={18} /> Join the Discord</a>
+              <a class="block stone" href={stores[0].href} target="_blank" rel="noopener"><Icon name="cart" size={18} /> Store</a></span>
+            </div>
+          </li>
+        </ol>
+        <p class="note">Not white-listed? The server is in maintenance. Check Discord.</p>
       </div>
     </div>
   </section>
 
   <section class="wrap split">
     <div class="intro">
-      <p class="lede">{mainServer.pack} {mainServer.packVersion}, with a gym league, tournaments, and a second modded server that tries a new modpack every month. Apply for your own gym, challenge the league, or just build something nice with a community.</p>
-      <p><a href="/tournaments/">Tournaments, brackets and results</a></p>
+      <p class="lede">{mainServer.pack} {mainServer.packVersion}, with a gym league, tournaments and a world archive. Apply for your own gym, challenge the league, or just build something nice with a community.</p>
+      <p><a href="/tournaments/">Sign up for tournaments, brackets and results</a></p>
 
       {latest.length > 0 && (
         <>
@@ -42,31 +63,6 @@ const discord = socials.find((s) => s.icon === 'discord')!;
     </div>
 
     <aside class="side">
-      <div class="panel pixel-corners" id="modpacks">
-        <h2>Get the modpacks</h2>
-        <p class="soft">Install the modpack in your launcher, then join with the server address.</p>
-
-        <div class="pack">
-          <p class="now">Main server<br /><strong>{mainServer.pack} {mainServer.packVersion}</strong></p>
-          <code class="addr">{mainServer.ip}</code>
-          <div class="dl">
-            {mainServer.modrinth && <a class="block" href={mainServer.modrinth} target="_blank" rel="noopener"><Icon name="download" size={18} /> Modrinth</a>}
-            {mainServer.curseforge && <a class="block stone" href={mainServer.curseforge} target="_blank" rel="noopener">CurseForge</a>}
-          </div>
-        </div>
-
-        <div class="pack">
-          <p class="now">Experimental server<br /><strong>{experimental.current.name} {experimental.current.version}</strong></p>
-          <code class="addr">{experimental.ip}</code>
-          {experimental.requestAccess && <p class="soft small"><a href={experimental.accessLink} target="_blank" rel="noopener">Request access</a> in our Discord to join.</p>}
-          <div class="dl">
-            {experimental.current.modrinth && <a class="block" href={experimental.current.modrinth} target="_blank" rel="noopener"><Icon name="download" size={18} /> Modrinth</a>}
-            {experimental.current.curseforge && <a class="block stone" href={experimental.current.curseforge} target="_blank" rel="noopener">CurseForge</a>}
-          </div>
-          <p class="small"><a href="/experimental/">About the experimental server</a></p>
-        </div>
-      </div>
-
       <div class="panel archive pixel-corners">
         <h2>World archive</h2>
         <p class="soft">Download our past worlds and explore them in singleplayer.</p>
@@ -96,8 +92,15 @@ const discord = socials.find((s) => s.icon === 'discord')!;
   .title .nametag { padding: .02em .3em .08em; }
   .sub { margin: .6rem 0 1.4rem -.45em; font-size: clamp(1.3rem, 2.6vw, 1.9rem); }
   .sub .nametag { padding: .1em .45em .15em; font-family: var(--font-ui); font-weight: 700; }
-  .dock-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-  .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: .8rem 2rem; justify-content: start; align-items: start; }
+  .steps li { display: flex; gap: .6rem; align-items: flex-start; }
+  .steps .n { flex: none; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; background: var(--blossom); color: var(--ink); border: 2px solid #000; font-family: var(--font-ui); font-weight: 800; font-size: .95rem; }
+  .steps strong { display: block; font-family: var(--font-ui); color: #fff; margin-bottom: .3rem; }
+  .steps .row { display: flex; gap: .3rem .9rem; flex-wrap: wrap; align-items: center; color: var(--on-brick); }
+  .steps .row a:not(.block) { color: #fff; font-family: var(--font-ui); font-weight: 700; padding: .45rem 0; }
+  .steps .ver { flex-basis: 100%; font-size: .85rem; color: var(--on-brick-soft); }
+  .steps .block { font-size: .95rem; padding: .4rem .8rem; }
+  .note { margin: .9rem 0 0; font-size: .88rem; color: var(--on-brick-soft); max-width: 70ch; }
 
   .split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 3.5rem; margin-top: 3.5rem; }
   .lede { font-size: 1.3rem; line-height: 1.5; max-width: 34ch; }
@@ -108,14 +111,7 @@ const discord = socials.find((s) => s.icon === 'discord')!;
   .panel h2 { font-size: 1.35rem; margin-bottom: .5rem; }
   .panel .soft { color: var(--on-brick-soft); }
   .panel a:not(.block) { color: var(--blossom); }
-  .now { font-family: var(--font-ui); color: var(--on-brick-soft); }
-  .now strong { color: #fff; font-size: 1.2rem; font-weight: 600; }
   .archive { background: var(--brick-deep); }
-  .pack { border-top: 2px solid var(--brick-deep); padding-top: 1rem; margin-top: 1rem; }
-  .pack .now { margin-bottom: .4rem; }
-  .addr { display: inline-block; font-family: var(--font-ui); background: rgb(0 0 0 / .3); padding: .1rem .5rem; margin-bottom: .75rem; }
-  .dl { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .dl .block { font-size: 1rem; padding: .45rem .85rem; }
   .small { font-size: .92rem; margin: .6rem 0 0; }
 
   .trailer { margin-top: 4.5rem; }
@@ -126,5 +122,10 @@ const discord = socials.find((s) => s.icon === 'discord')!;
     .split { grid-template-columns: 1fr; gap: 2.5rem; }
     .shot { object-position: 45% 65%; }
     .title, .sub { margin-left: 0; }
+    .steps { grid-template-columns: 1fr; gap: .7rem; }
+    .dock { padding-top: 3rem; }
+    .hero { height: auto; min-height: min(100svh - 100px, 760px); display: flex; align-items: flex-end; }
+    .dock { position: relative; width: 100%; }
+    .sub { margin-bottom: 1rem; }
   }
 </style>

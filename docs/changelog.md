@@ -23,5 +23,21 @@
 - 05 DEC 2026: Alphabet Draw 3rd place is Sparklotix only (Grant), in the news post and Tournaments entry.
 - 05 DEC 2026: Top bar buttons line up on all three sites (Grant: "update the tabs so they line up in the same areas like accounts... like the buttons"): dark mode, then Aeron Region / ARdex / Events in that order with fixed widths (142/94/98px on screen; the current site filled, not a link-out), then a 132px right slot (Discord here, the account on ARdex and Events). Same x positions on every site at 1201px and wider; phones hide the current-site button.
 - 05 DEC 2026: Header: the Discord button became a Sign in menu (same Aeron Region account as Events and ARdex: Google / Discord, then Account, My events, My ARdex teams, Sign out; Minecraft head when signed in), so the right corner matches the other two sites. Discord stays in the footer. The account sits 20px after the Events button, the same gap as between the other boxes.
+- 07 DEC 2026: Experimental pack version 2.5.0 (ATM10 Sky update, released 03 DEC 2026; Grant asked to update) in site.ts and the Worlds entry. The 28 NOV launch post keeps 2.4.0.
+- 08 DEC 2026: Main server pack Cobbleverse 1.8.1 (released 27 NOV 2026) in site.ts and the Worlds entry.
+
+- 2026-12-08: Winter theme (01 DEC to 06 JAN, automatic): Santa hat on the Wooper logo and favicons, pixel snow with a footer 'Turn snow off' button; off for reduced motion. public/winter.js is the same file on the main site, ARdex and Events. Preview any time with ?winter=1
+- 2026-12-08: Snow now falls behind the page; boxes and the header are slightly see-through while the winter theme is on (public/winter.js).
+- 2026-12-08: Snow toned down (about half the flakes, smaller, fainter).
+- 2026-12-08: Snow also falls over a photo hero (second canvas inside .hero).
+
+- 2026-12-09 (overhaul 4): Menu is Home, News, Play (How to join, World downloads, Experimental server), Compete (Tournaments, Gym League), Shop; the duplicate Events link in the menu is gone (the Events button stays in the bar).
+- 2026-12-09: Home hero now holds the join path: 1 modpack (Modrinth, CurseForge, version), 2 server address (copy), 3 Discord + Store, plus a maintenance/white-list note. "Get the modpacks" side panel removed (duplicate); the experimental server is no longer shown on the home page. Hero image has 960/1280/1920 px versions (hero.webp untouched).
+- 2026-12-09: Experimental: raw status host removed from source and HTML (no live count). Server status shows only the address when the check fails.
+- 2026-12-09: Tournaments: "Sign up on AR Events" (events.aeronregion.net) is the primary button, Discord is for news. Dates zero-padded "07 NOV 2026" everywhere (news posts too, experimental "NOV 2026"). Winner spelled "Kubfu" everywhere, as on AR Events.
+- 2026-12-09: SEO/speed: unique home title and descriptions, canonical, robots.txt, sitemap.xml, noindex 404 with links, _headers caching, latin font preload. A11y: skip link, 44px tap areas (dark mode, slideshow dots, footer), slideshow dots no longer a fake tablist, contrast of "Current" chip and disabled buttons.
+- 2026-12-09 (overhaul 6, cross-site consistency): headings h1/h2 now Rubik 700 (was Segoe 800); footer link row (Aeron Region, ARdex, AR Events, Discord, Privacy, Terms).
+- 2026-12-09: Robustness pass: news thumbnails use 144px copies (home page 620 KB to 215 KB); 44px tap areas on header tabs, ARdex/Events buttons, account, server IP button and block buttons (no visual change); security headers in _headers (nosniff, referrer policy, SAMEORIGIN, permissions policy, HSTS); snow button is a 44px target
 - 07 DEC 2026: DRAFT (branch drafts/2026-12-07, not on main): News "Two tournaments this week: Little Cup and Doubles UU" from the AR Events pages for ar-little-cup and test-2.
 - 08 DEC 2026: DRAFT (branch drafts/2026-12-08, not on main): same post, adds Little Cup Sleep Clause / no gimmicks and the 07 DEC Doubles UU Mega and older-Pokémon rule update.
+- 09 DEC 2026: DRAFT (branch drafts/2026-12-09, not on main): same post; Doubles UU Mega line follows the 08 DEC rule (only Mega Latios and Mega Floette refused).

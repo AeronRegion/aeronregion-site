@@ -22,7 +22,7 @@ export const worlds: World[] = [
   {
     label: 'Cobbleverse',
     server: 'Main server',
-    pack: 'Cobbleverse 1.8.0',
+    pack: 'Cobbleverse 1.8.1',
     mc: 'Fabric',
     period: 'Ongoing',
     description: 'The Aeron Region home world: gyms, tournament arenas, and everything the community has built.',
@@ -34,7 +34,7 @@ export const worlds: World[] = [
   {
     label: 'All the Mods 10: To the Sky',
     server: 'Experimental server',
-    pack: 'All the Mods 10: To the Sky 2.4.0',
+    pack: 'All the Mods 10: To the Sky 2.5.0',
     mc: 'NeoForge 1.21.1',
     period: 'Nov 2026 - now',
     description: 'Skyblock: one island, one tree. Download goes up when the pack rotates.',

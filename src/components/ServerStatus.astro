@@ -6,7 +6,7 @@ const { ip, statusHost = '' } = Astro.props;
 ---
 <div class="status pixel-corners" data-ip={ip} data-host={statusHost}>
   {statusHost && <span class="dot" aria-hidden="true"></span>}
-  {statusHost && <span class="state">Checking server</span>}
+  {statusHost && <span class="state" hidden></span>}
   <button class="ip" type="button" aria-label={`Copy server address ${ip}`}>
     <span class="addr">{ip}</span>
     <Icon name="copy" size={16} />
@@ -25,9 +25,11 @@ const { ip, statusHost = '' } = Astro.props;
       setTimeout(() => (addr.textContent = ip), 1400);
     });
     if (!host) return;
-    const state = el.querySelector('.state')!;
+    // Neutral until the check answers: if it fails (or is slow) the plate just shows the address, no error text.
+    const state = el.querySelector<HTMLElement>('.state')!;
     try {
       const d = await (await fetch(`https://api.mcstatus.io/v2/status/java/${host}`)).json();
+      state.hidden = false;
       if (d.online) {
         el.classList.add('online');
         const n = d.players?.online ?? 0;
@@ -36,9 +38,7 @@ const { ip, statusHost = '' } = Astro.props;
         el.classList.add('offline');
         state.textContent = 'Server offline';
       }
-    } catch {
-      state.textContent = 'Status unavailable';
-    }
+    } catch { /* leave it neutral */ }
   });
 </script>
 
@@ -49,13 +49,14 @@ const { ip, statusHost = '' } = Astro.props;
     font-family: var(--font-ui); font-weight: 600; font-size: 1.05rem;
     padding: .45rem .5rem .45rem .9rem;
   }
+  .state[hidden] { display: none; }
   .dot { width: 10px; height: 10px; background: #9a9a9a; }
   .online .dot { background: var(--teal); box-shadow: 0 0 0 3px rgb(86 198 187 / .3); }
   .offline .dot { background: #e2687a; }
   .ip {
     display: inline-flex; align-items: center; gap: .5rem; cursor: pointer;
     font: inherit; color: var(--ink); background: var(--chip, #e8e2df);
-    border: 2px solid #000; padding: .2rem .65rem;
+    border: 2px solid #000; padding: .2rem .65rem; min-height: 44px;
     box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #9d9190;
   }
   .ip:hover { background: #fff; }
