@@ -36,3 +36,4 @@
 - 2026-12-09: Experimental: raw status host removed from source and HTML (no live count). Server status shows only the address when the check fails.
 - 2026-12-09: Tournaments: "Sign up on AR Events" (events.aeronregion.net) is the primary button, Discord is for news. Dates zero-padded "07 NOV 2026" everywhere (news posts too, experimental "NOV 2026"). Winner spelled "Kubfu" everywhere, as on AR Events.
 - 2026-12-09: SEO/speed: unique home title and descriptions, canonical, robots.txt, sitemap.xml, noindex 404 with links, _headers caching, latin font preload. A11y: skip link, 44px tap areas (dark mode, slideshow dots, footer), slideshow dots no longer a fake tablist, contrast of "Current" chip and disabled buttons.
+- 2026-12-09 (overhaul 6, cross-site consistency): headings h1/h2 now Rubik 700 (was Segoe 800); footer link row (Aeron Region, ARdex, AR Events, Discord, Privacy, Terms).

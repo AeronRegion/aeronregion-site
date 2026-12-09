@@ -18,7 +18,7 @@ Loosely modeled on hermitcraft.com: world downloads, tournaments, server info, n
 - Before pushing any visual change: `npm run build && npm run check:mobile` (402px phone check, screenshots in .cache/mobile/). Also look at 360px: the header must keep the name, dark-mode, ARdex, Events and the account icon on row 1 and all tabs on row 2. Events ↗ and ARdex ↗ are outlined buttons; on phones they drop the arrow, and under 400px Events shows a trophy icon (labelled "Events").
 
 ## Design rules
-- Font: Segoe UI (system stack), same as ARdex (Grant, 30 NOV 2026; was Rubik). The logo text "Aeron Region" stays heavy Rubik. Do not switch to Bungee, Chakra Petch, or other "gamer" display fonts.
+- Font (decided 09 DEC 2026, same on all three sites): body/UI Segoe UI system stack; h1/h2 and logo Rubik (h1/h2 700, logo 800). Footer link row (Aeron Region, ARdex, AR Events, Discord, Privacy, Terms) is shared with the other two sites. Do not switch to Bungee, Chakra Petch, or other "gamer" display fonts.
 - The site must NOT look AI-built. Avoid generic gradients, emoji headers, templated hero sections.
 - A human designer helps with graphics. Don't replace their assets without asking.
 
