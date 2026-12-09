@@ -143,6 +143,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .amenu :global(button:hover), .amenu :global(button:focus-visible) { background: var(--brick); outline: 2px solid #fff; outline-offset: -2px; }
   @media (min-width: 1201px) { [data-s] { display: inline-flex; align-items: center; justify-content: center; column-gap: .25em; box-sizing: border-box; white-space: nowrap; } [data-s="ar"] { width: 142px; } [data-s="dex"] { width: 94px; } [data-s="ev"] { width: 98px; } }
   .mode { background: none; border: 2px solid var(--brick); color: var(--on-brick); font-size: 1rem; line-height: 1; width: 2.1rem; height: 2.1rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+  .mode { position: relative; }
+  .mode::after { content: ''; position: absolute; inset: -7px; } /* 44px tap area without changing the bar */
   .mode:hover { background: var(--brick); }
   .mode .sun { display: none; }
   :global(html[data-theme='dark']) .mode .sun { display: inline; }

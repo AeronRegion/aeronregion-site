@@ -4,11 +4,11 @@ import ServerStatus from '../components/ServerStatus.astro';
 import Icon from '../components/Icon.astro';
 import { experimental, stores } from '../config/site';
 const c = experimental.current;
-const since = new Date(c.since + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 // '2026-11' -> 'Nov 2026'
-const ym = (v: string) => { const [y, m] = String(v).split('-'); return `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m - 1] ?? ''} ${y}`.trim(); };
+const ym = (v: string) => { const [y, m] = String(v).split('-'); return `${['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][+m - 1] ?? ''} ${y}`.trim(); };
+const since = ym(c.since);
 ---
-<Base title="Experimental Server" description={`Now playing ${c.name}. A new modpack every month or so, chosen by community vote.`}>
+<Base title="Experimental Server" description={`The Aeron Region experimental server is playing ${c.name} ${c.version}. A new modpack every month or so, chosen by community vote; access is by request in Discord.`}>
   <section class="now">
     <div class="wrap">
       {c.banner && <img class="banner" src={c.banner} alt={`${c.name} logo`} />}
@@ -17,7 +17,7 @@ const ym = (v: string) => { const [y, m] = String(v).split('-'); return `${['Jan
           <p class="label">Experimental server, playing since {since}</p>
           <h1>{c.name}</h1>
           <p class="meta">Version {c.version}, {c.loader}</p>
-          <ServerStatus ip={experimental.ip} statusHost={experimental.statusHost} />
+          <ServerStatus ip={experimental.ip} />
         </div>
         <div class="join">
           {experimental.requestAccess && (

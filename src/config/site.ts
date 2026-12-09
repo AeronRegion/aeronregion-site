@@ -41,7 +41,6 @@ export const mainServer = {
 export const experimental = {
   name: 'Experimental',
   ip: 'ar-2.minecraft.best',
-  statusHost: '170.205.27.143:25565', // Bloom IP: ar-2.minecraft.best doesn't resolve for mcstatus.io
   requestAccess: true,            // shows "Request access" wording; set false if it opens to everyone
   accessLink: 'https://discord.gg/zC4YKx5sDx',
   current: {
@@ -64,14 +63,14 @@ export type NavItem = { label: string; href?: string; items?: { label: string; h
 export const nav: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'News', href: '/news/' },
-  { label: 'Battle', items: [
-    { label: 'Gym League', href: '/league/', desc: 'Monotype gym challenge' },
-    { label: 'Tournaments', href: '/tournaments/', desc: 'Results and past brackets' },
-    { label: 'Events ↗', href: 'https://events.aeronregion.net', desc: 'Community events and tournaments' },
-  ] },
-  { label: 'Explore', items: [
-    { label: 'Experimental server', href: '/experimental/', desc: 'A new modpack every month' },
+  { label: 'Play', items: [
+    { label: 'How to join', href: '/#join', desc: 'Address, modpack, Discord' },
     { label: 'World downloads', href: '/worlds/', desc: 'Our past worlds to explore' },
+    { label: 'Experimental server', href: '/experimental/', desc: 'Second server, by request' },
+  ] },
+  { label: 'Compete', items: [
+    { label: 'Tournaments', href: '/tournaments/', desc: 'Sign up, brackets and results' },
+    { label: 'Gym League', href: '/league/', desc: 'Monotype gym challenge' },
   ] },
 ];
 // Shown as an outlined button in the top bar, like the "Aeron Region" button on ARdex.

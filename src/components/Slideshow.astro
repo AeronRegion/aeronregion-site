@@ -7,14 +7,14 @@ const { slides, label = 'Photos' } = Astro.props as { slides: { src: string; cap
   <div class="track" tabindex="0" data-scroll-ok>
     {slides.map((s, i) => (
       <figure class="slide" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
-        <img src={s.src} alt={s.caption} loading={i === 0 ? 'eager' : 'lazy'} />
+        <img src={s.src} alt={s.caption} width="1600" height="800" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
         <figcaption><span class="nametag">{s.caption}</span></figcaption>
       </figure>
     ))}
   </div>
   <button class="nav prev block stone" type="button" aria-label="Previous photo">‹</button>
   <button class="nav next block stone" type="button" aria-label="Next photo">›</button>
-  <div class="dots" role="tablist">
+  <div class="dots" role="group" aria-label="Choose a photo">
     {slides.map((_, i) => <button type="button" aria-label={`Show photo ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
   </div>
 </section>
@@ -66,7 +66,8 @@ const { slides, label = 'Photos' } = Astro.props as { slides: { src: string; cap
   .prev { left: .75rem; }
   .next { right: .75rem; }
   .dots { position: absolute; bottom: .8rem; left: 0; right: 0; display: flex; justify-content: center; gap: .4rem; }
-  .dots button { width: 12px; height: 12px; padding: 0; border: 2px solid #000; background: rgb(255 255 255 / .5); cursor: pointer; }
+  .dots button { position: relative; width: 12px; height: 12px; padding: 0; border: 2px solid #000; background: rgb(255 255 255 / .5); cursor: pointer; }
+  .dots button::after { content: ''; position: absolute; inset: -16px -6px; } /* 44px tap area, same look */
   .dots button[aria-current] { background: var(--blossom); }
   @media (max-width: 640px) {
     .track { aspect-ratio: 4 / 3; }

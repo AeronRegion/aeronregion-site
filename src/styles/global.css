@@ -62,7 +62,7 @@ p { margin: 0 0 1em; }
 .block:active { box-shadow: inset -3px -3px 0 rgb(255 255 255 / .35), inset 3px 3px 0 rgb(0 0 0 / .25); }
 .block.stone { background: #b9aaa6; }
 .block.stone:hover { background: #cbbdb9; }
-.block[aria-disabled='true'] { background: #6f6361; color: #e2d8d6; pointer-events: none; box-shadow: none; }
+.block[aria-disabled='true'], html[data-theme='dark'] .block[aria-disabled='true'] { background: #5e5250; color: #f6eeec; pointer-events: none; box-shadow: none; }
 
 .band { background: var(--brick); color: var(--on-brick); }
 .band a:not(.block) { color: var(--on-brick); }
@@ -88,3 +88,9 @@ html, body { overflow-x: clip; }
 /* dark mode: plain links in pink (the maroon link color vanishes on the dark page). :where keeps this weaker than nav/band/button styles */
 html[data-theme='dark'] :where(a) { color: var(--blossom); }
 html[data-theme='dark'] :where(a):hover { color: #f6c3d3; }
+
+/* skip link: first tab stop, visible only when focused */
+.skip { position: absolute; left: .5rem; top: -4rem; z-index: 100; background: var(--ink); color: var(--petal); padding: .6rem 1rem; font-family: var(--font-ui); font-weight: 700; text-decoration: none; }
+.skip:focus { top: .5rem; color: var(--petal); }
+html[data-theme='dark'] .skip, html[data-theme='dark'] .skip:focus { color: #1c1417; background: #f1e3e1; }
+main:focus { outline: none; }

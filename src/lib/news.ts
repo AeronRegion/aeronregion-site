@@ -26,5 +26,4 @@ export const posts: Post[] = Object.entries(files)
   .filter((p) => !files[`../content/news/${p.slug}.md`].frontmatter.draft)
   .sort((a, b) => b.date.getTime() - a.date.getTime());
 
-export const fmtDate = (d: Date) =>
-  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+export { fullDate as fmtDate } from './dates';

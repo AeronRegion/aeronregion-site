@@ -26,13 +26,14 @@ const year = new Date().getFullYear();
 <style>
   .site-footer { border-top: 4px solid var(--brick-deep); padding-top: 2.5rem; margin-top: 5rem; }
   .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
-  nav { display: flex; flex-direction: column; gap: .3rem; }
-  nav a { text-decoration: none; color: var(--on-brick-soft); }
+  nav { display: flex; flex-direction: column; gap: 0; }
+  nav a { display: inline-flex; align-items: center; min-height: 36px; align-self: flex-start; text-decoration: none; color: var(--on-brick-soft); }
   nav a:hover { color: var(--on-brick); text-decoration: underline; }
   .name { font-family: var(--font-pixel); font-size: 1.4rem; font-weight: 800; }
   .socials { display: flex; gap: 1rem; margin-top: .8rem; }
   .socials a { color: var(--on-brick-soft); }
   .socials a:hover { color: var(--blossom); }
   .legal { font-size: .85rem; padding: 2rem 0 1.5rem; margin: 0 auto; }
-  @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
+  .socials a { display: inline-flex; padding: 10px; margin: -10px; }
+  @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } nav a { min-height: 44px; } }
 </style>

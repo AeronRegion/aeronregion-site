@@ -30,3 +30,9 @@
 - 2026-12-08: Snow now falls behind the page; boxes and the header are slightly see-through while the winter theme is on (public/winter.js).
 - 2026-12-08: Snow toned down (about half the flakes, smaller, fainter).
 - 2026-12-08: Snow also falls over a photo hero (second canvas inside .hero).
+
+- 2026-12-09 (overhaul 4): Menu is Home, News, Play (How to join, World downloads, Experimental server), Compete (Tournaments, Gym League), Shop; the duplicate Events link in the menu is gone (the Events button stays in the bar).
+- 2026-12-09: Home hero now holds the join path: 1 modpack (Modrinth, CurseForge, version), 2 server address (copy), 3 Discord + Store, plus a maintenance/white-list note. "Get the modpacks" side panel removed (duplicate); the experimental server is no longer shown on the home page. Hero image has 960/1280/1920 px versions (hero.webp untouched).
+- 2026-12-09: Experimental: raw status host removed from source and HTML (no live count). Server status shows only the address when the check fails.
+- 2026-12-09: Tournaments: "Sign up on AR Events" (events.aeronregion.net) is the primary button, Discord is for news. Dates zero-padded "07 NOV 2026" everywhere (news posts too, experimental "NOV 2026"). Winner spelled "Kubfu" everywhere, as on AR Events.
+- 2026-12-09: SEO/speed: unique home title and descriptions, canonical, robots.txt, sitemap.xml, noindex 404 with links, _headers caching, latin font preload. A11y: skip link, 44px tap areas (dark mode, slideshow dots, footer), slideshow dots no longer a fake tablist, contrast of "Current" chip and disabled buttons.

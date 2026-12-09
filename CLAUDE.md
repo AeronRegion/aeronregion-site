@@ -27,7 +27,8 @@ Loosely modeled on hermitcraft.com: world downloads, tournaments, server info, n
 - Button order is the same everywhere (Grant, 05 DEC 2026): tabs …, dark mode, Aeron Region | ARdex | Events (fixed widths 142 / 94 / 98px on screen, `data-s`; the current site is a filled button), then a 132px right slot holding the account menu on all three (person icon + "Sign in ▾", or Minecraft head + name ▾; left-aligned so every gap is 20px). Phones hide the current site's button. On the main site's phone row 1 that means: name, dark mode, ARdex, Events, account icon. Discord is in the footer.
 
 ## Content rules
-- Main server IP: ar.minecraft.best (src/config/site.ts)
+- Main server IP: ar.minecraft.best (src/config/site.ts). The home hero holds the join path (modpack, address, Discord, Store); keep it above the fold at 402x874 and 360px.
+- Menu: Home, News, Play, Compete, Shop (Grant overhaul 09 DEC 2026). Never put the experimental server's raw IP/host in source or HTML; it has no live status.
 - Experimental server: ar-2.minecraft.best. Request access via Discord only.
   Not whitelisted, not publicly advertised. Keep it low-key on the site.
 - Stores are SEPARATE links, never merged:
@@ -35,7 +36,8 @@ Loosely modeled on hermitcraft.com: world downloads, tournaments, server info, n
   - ar-2.craftingstore.net (experimental server)
 - Discord: discord.gg/zC4YKx5sDx
 - YouTube: @AeronRegion
-- Tournaments: brackets run on events.aeronregion.net (since 30 NOV 2026; past events stay on Challonge community "ARsmp"). New result = entry at top of src/config/tournaments.ts + bracket image in public/images/tournaments/brackets/ + a wrap-up post in src/content/news/ (tag Tournament).
+- Dates are written "07 NOV 2026" (two-digit day; lib/dates.ts). Player names follow AR Events spelling.
+- Tournaments: sign-ups and brackets run on events.aeronregion.net (since 30 NOV 2026; past events stay on Challonge community "ARsmp"). New result = entry at top of src/config/tournaments.ts + bracket image in public/images/tournaments/brackets/ + a wrap-up post in src/content/news/ (tag Tournament).
 
 ## Related
 - ARdex lives in its own repo (aeronregion-dex) at dex.aeronregion.net. The main site only links to it (menu label: "ARdex").
