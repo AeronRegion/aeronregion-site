@@ -20,27 +20,22 @@ const discord = socials.find((s) => s.icon === 'discord')!;
       <div class="wrap">
         <ol class="steps" aria-label="How to join">
           <li>
-            <span class="n" aria-hidden="true">1</span>
-            <div><strong>Get the modpack</strong>
-              <span class="row">
-                <a href={mainServer.modrinth} target="_blank" rel="noopener">Modrinth</a>
-                <a href={mainServer.curseforge} target="_blank" rel="noopener">CurseForge</a>
-                <span class="ver">{mainServer.pack} {mainServer.packVersion}, {mainServer.loader}</span>
-              </span>
-            </div>
+            <strong><span class="n" aria-hidden="true">1</span> Get the modpack</strong>
+            <span class="acts">
+              <a class="block stone" href={mainServer.modrinth} target="_blank" rel="noopener">Modrinth</a>
+              <a class="block stone" href={mainServer.curseforge} target="_blank" rel="noopener">CurseForge</a>
+            </span>
+            <span class="cap">{mainServer.pack} {mainServer.packVersion}, {mainServer.loader}</span>
           </li>
           <li>
-            <span class="n" aria-hidden="true">2</span>
-            <div><strong>Add the server</strong>
-              <ServerStatus ip={mainServer.ip} statusHost={mainServer.statusHost} />
-            </div>
+            <strong><span class="n" aria-hidden="true">2</span> Add the server</strong>
+            <ServerStatus ip={mainServer.ip} statusHost={mainServer.statusHost} />
           </li>
           <li>
-            <span class="n" aria-hidden="true">3</span>
-            <div><strong>Say hi in Discord</strong>
-              <span class="row"><a class="block" href={discord.href} target="_blank" rel="noopener"><Icon name="discord" size={18} /> Join the Discord</a>
-              <a class="block stone" href={stores[0].href} target="_blank" rel="noopener"><Icon name="cart" size={18} /> Store</a></span>
-            </div>
+            <strong><span class="n" aria-hidden="true">3</span> Say hi in Discord</strong>
+            <span class="acts"><a class="block" href={discord.href} target="_blank" rel="noopener"><Icon name="discord" size={18} /> Join the Discord</a>
+            <a class="block stone" href={stores[0].href} target="_blank" rel="noopener"><Icon name="cart" size={18} /> Store</a></span>
+            <span class="cap">Events, giveaways and help</span>
           </li>
         </ol>
         <p class="note">Not white-listed? The server is in maintenance. Check Discord.</p>
@@ -92,14 +87,20 @@ const discord = socials.find((s) => s.icon === 'discord')!;
   .title .nametag { padding: .02em .3em .08em; }
   .sub { margin: .6rem 0 1.4rem -.45em; font-size: clamp(1.3rem, 2.6vw, 1.9rem); }
   .sub .nametag { padding: .1em .45em .15em; font-family: var(--font-ui); font-weight: 700; }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: .8rem 2rem; justify-content: start; align-items: start; }
-  .steps li { display: flex; gap: .6rem; align-items: flex-start; }
-  .steps .n { flex: none; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; background: var(--blossom); color: var(--ink); border: 2px solid #000; font-family: var(--font-ui); font-weight: 800; font-size: .95rem; }
-  .steps strong { display: block; font-family: var(--font-ui); color: #fff; margin-bottom: .3rem; }
-  .steps .row { display: flex; gap: .3rem .9rem; flex-wrap: wrap; align-items: center; color: var(--on-brick); }
-  .steps .row a:not(.block) { color: #fff; font-family: var(--font-ui); font-weight: 700; padding: .45rem 0; }
-  .steps .ver { flex-basis: 100%; font-size: .85rem; color: var(--on-brick-soft); }
-  .steps .block { font-size: .95rem; padding: .4rem .8rem; }
+  /* Join bar (09 DEC 2026): one plate, three equal steps with the same rhythm: title, one row of buttons, a small caption */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: rgb(22 10 14 / .72); border-top: 3px solid var(--blossom); }
+  .steps li { display: flex; flex-direction: column; gap: .55rem; padding: 1rem 1.25rem 1.05rem; min-width: 0; }
+  .steps li + li { border-left: 1px solid rgb(255 255 255 / .14); }
+  .steps strong { display: flex; align-items: center; gap: .55rem; font-family: var(--font-ui); color: #fff; font-size: 1.02rem; }
+  .steps .n { flex: none; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; background: var(--blossom); color: var(--ink); border: 2px solid #000; font-weight: 800; font-size: .85rem; }
+  .steps .acts { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .steps .block { font-size: .95rem; padding: .4rem .85rem; min-height: 44px; display: inline-flex; align-items: center; gap: .4rem; }
+  .steps .cap { font-size: .85rem; color: var(--on-brick-soft); }
+  /* server step: the address button sits in the button row, the live player count becomes its caption */
+  .steps :global(.status) { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .45rem; background: none; padding: 0; max-width: 15rem; font-size: .85rem; font-weight: 400; color: var(--on-brick-soft); }
+  .steps :global(.status .ip) { order: -1; flex-basis: 100%; justify-content: space-between; font-size: 1rem; font-weight: 700; }
+  .steps :global(.status .dot) { width: 8px; height: 8px; }
+  .steps :global(.status:not(.online):not(.offline) .dot) { display: none; }
   .note { margin: .9rem 0 0; font-size: .88rem; color: var(--on-brick-soft); max-width: 70ch; }
 
   .split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 3.5rem; margin-top: 3.5rem; }
@@ -122,7 +123,9 @@ const discord = socials.find((s) => s.icon === 'discord')!;
     .split { grid-template-columns: 1fr; gap: 2.5rem; }
     .shot { object-position: 45% 65%; }
     .title, .sub { margin-left: 0; }
-    .steps { grid-template-columns: 1fr; gap: .7rem; }
+    .steps { grid-template-columns: 1fr; }
+    .steps li + li { border-left: 0; border-top: 1px solid rgb(255 255 255 / .14); }
+    .steps li { padding: .8rem 1rem; }
     .dock { padding-top: 3rem; }
     .hero { height: auto; min-height: min(100svh - 100px, 760px); display: flex; align-items: flex-end; }
     .dock { position: relative; width: 100%; }
