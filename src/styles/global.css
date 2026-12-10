@@ -16,7 +16,8 @@ body {
 }
 main { flex: 1; }
 img { max-width: 100%; display: block; }
-a { color: var(--brick); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a { color: var(--brick); text-decoration: none; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:not([class]):hover { text-decoration: underline; } /* links aren't underlined; plain text links underline on hover (Grant, 09 DEC 2026) */
 a:hover { color: var(--ink); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 

@@ -41,3 +41,4 @@
 - 2026-12-09: Gym League: Season 2 battle log updated from the S2 Battle Log sheet through 08 DEC 2026 (26 new battles; the 17 NOV Coblettt line was replaced by Mclovin per the sheet); standings update from it
 - 2026-12-09: Gym League: earned badge squares grow slightly on hover/tap and show a label with the type (e.g. "Poison badge", "Elite Four 2")
 - 09 DEC 2026: AR Little Cup results: tournaments.ts entry (bracket image from AR Events), news post with podium and group photos from Discord #official-events, group photo added to the slideshow.
+- 09 DEC 2026: Text links are no longer underlined (underline on hover only); Grant said the underlines looked excessive.
