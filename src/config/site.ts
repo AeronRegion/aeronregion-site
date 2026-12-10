@@ -34,10 +34,6 @@ export const mainServer = {
   modrinth: 'https://modrinth.com/modpack/cobbleverse',
   curseforge: 'https://www.curseforge.com/minecraft/modpacks/cobbleverse-cobblemon',
   trailer: 'https://www.youtube.com/embed/2RsB5djp1go',
-  // Short muted clips from the official trailer that loop behind the home page's server list (Grant, 10 DEC 2026).
-  // Put the files in public/clips/ and list them here, e.g. { mp4: '/clips/arena.mp4', poster: '/clips/arena.webp' }.
-  // While the list is empty the community screenshot is shown instead.
-  clips: [] as { mp4: string; webm?: string; poster?: string }[],
 };
 
 // Second server — the pack rotates roughly monthly by community poll.
