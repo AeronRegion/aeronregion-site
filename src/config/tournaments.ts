@@ -10,6 +10,7 @@ export const challonge = 'https://challonge.com/communities/ARsmp';
 
 // Slideshow, shown in this order.
 export const slides = [
+  { src: '/images/tournaments/group-ar-little-cup.webp', caption: 'AR Little Cup players after the final' },
   { src: '/images/tournaments/group-1.webp', caption: 'Tournament night in the arena' },
   { src: '/images/tournaments/group-regionals-draw.webp', caption: 'The whole community, gathered for tournament day' },
   { src: '/images/tournaments/battle-mildflames-alkan55.webp', caption: 'MildFlames vs Alkan55' },
@@ -35,6 +36,19 @@ export type Tournament = {
 // Newest first. The first entry is featured as the latest tournament.
 // To add one: copy a block, put it at the top, and drop its bracket image in brackets/.
 export const tournaments: Tournament[] = [
+  {
+    name: 'AR Little Cup',
+    date: '2026-12-09',
+    format: 'Double elimination, Little Cup singles 6v6',
+    players: 6,
+    bracket: '/images/tournaments/brackets/2026-12-09-ar-little-cup.webp',
+    link: 'https://events.aeronregion.net/e/ar-little-cup/bracket',
+    podium: [
+      { place: '1st', player: 'Sparklotix' },
+      { place: '2nd', player: 'Sub_humane' },
+      { place: '3rd', player: 'Astolfo_0OC' },
+    ],
+  },
   {
     name: 'Alphabet Draw Tournament',
     date: '2026-12-05',
