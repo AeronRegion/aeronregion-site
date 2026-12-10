@@ -96,8 +96,12 @@ const discord = socials.find((s) => s.icon === 'discord')!;
   .steps .block { font-size: .95rem; padding: .4rem .85rem; min-height: 44px; display: inline-flex; align-items: center; gap: .4rem; }
   .steps .cap { font-size: .85rem; color: var(--on-brick-soft); }
   /* server step: the address button sits in the button row, the live player count becomes its caption */
-  .steps :global(.status) { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .45rem; background: none; padding: 0; max-width: 15rem; font-size: .85rem; font-weight: 400; color: var(--on-brick-soft); }
-  .steps :global(.status .ip) { order: -1; flex-basis: 100%; justify-content: space-between; font-size: 1rem; font-weight: 700; }
+  .steps :global(.status) { display: grid; grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: .55rem .45rem; clip-path: none; background: none; padding: 0; font-size: .85rem; font-weight: 400; color: var(--on-brick-soft); }
+  .steps :global(.status .ip) { grid-column: 1 / -1; justify-content: space-between; line-height: inherit; font-family: var(--font-ui); gap: .7rem; font-size: .95rem; font-weight: 700; padding: .4rem .85rem; min-height: 44px; color: #2e1a20; background: #b9aaa6; border: 2px solid var(--ink); box-shadow: inset 3px 3px 0 rgb(255 255 255 / .45), inset -3px -3px 0 rgb(0 0 0 / .22); }
+  .steps :global(.status .ip:hover) { background: #cbbdb9; outline: 2px solid #fff; outline-offset: -4px; }
+  .steps :global(.status .ip:active) { box-shadow: inset -3px -3px 0 rgb(255 255 255 / .35), inset 3px 3px 0 rgb(0 0 0 / .25); }
+  .steps :global(.status .ip:focus-visible) { outline: 2px solid #2563eb; outline-offset: 2px; }
+
   .steps :global(.status .dot) { width: 8px; height: 8px; }
   .steps :global(.status:not(.online):not(.offline) .dot) { display: none; }
   .note { margin: .9rem 0 0; font-size: .88rem; color: var(--on-brick-soft); max-width: 70ch; }

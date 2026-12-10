@@ -5,12 +5,12 @@ import Icon from './Icon.astro';
 const { ip, statusHost = '' } = Astro.props;
 ---
 <div class="status pixel-corners" data-ip={ip} data-host={statusHost}>
-  {statusHost && <span class="dot" aria-hidden="true"></span>}
-  {statusHost && <span class="state" hidden></span>}
   <button class="ip" type="button" aria-label={`Copy server address ${ip}`}>
     <span class="addr">{ip}</span>
     <Icon name="copy" size={16} />
   </button>
+  {statusHost && <span class="dot" aria-hidden="true"></span>}
+  {statusHost && <span class="state" hidden></span>}
 </div>
 
 <script>
