@@ -43,3 +43,4 @@
 - 09 DEC 2026: AR Little Cup results: tournaments.ts entry (bracket image from AR Events), news post with podium and group photos from Discord #official-events, group photo added to the slideshow.
 - 09 DEC 2026: Text links are no longer underlined (underline on hover only); Grant said the underlines looked excessive.
 - 09 DEC 2026: Home join steps redesigned as one bar: three equal columns (title, one row of buttons, small caption), Modrinth/CurseForge as buttons, live player count as the server step's caption.
+- 09 DEC 2026: Join steps lose the box: three columns straight on the picture (same buttons and captions).

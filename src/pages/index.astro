@@ -87,10 +87,9 @@ const discord = socials.find((s) => s.icon === 'discord')!;
   .title .nametag { padding: .02em .3em .08em; }
   .sub { margin: .6rem 0 1.4rem -.45em; font-size: clamp(1.3rem, 2.6vw, 1.9rem); }
   .sub .nametag { padding: .1em .45em .15em; font-family: var(--font-ui); font-weight: 700; }
-  /* Join bar (09 DEC 2026): one plate, three equal steps with the same rhythm: title, one row of buttons, a small caption */
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: rgb(22 10 14 / .72); border-top: 3px solid var(--blossom); }
-  .steps li { display: flex; flex-direction: column; gap: .55rem; padding: 1rem 1.25rem 1.05rem; min-width: 0; }
-  .steps li + li { border-left: 1px solid rgb(255 255 255 / .14); }
+  /* Join steps (09 DEC 2026): no box, straight on the picture; three equal steps with the same rhythm: title, one row of buttons, a small caption */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 1rem 3rem; justify-content: start; }
+  .steps li { display: flex; flex-direction: column; gap: .55rem; padding: 0; min-width: 0; }
   .steps strong { display: flex; align-items: center; gap: .55rem; font-family: var(--font-ui); color: #fff; font-size: 1.02rem; }
   .steps .n { flex: none; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; background: var(--blossom); color: var(--ink); border: 2px solid #000; font-weight: 800; font-size: .85rem; }
   .steps .acts { display: flex; gap: .5rem; flex-wrap: wrap; }
@@ -123,9 +122,8 @@ const discord = socials.find((s) => s.icon === 'discord')!;
     .split { grid-template-columns: 1fr; gap: 2.5rem; }
     .shot { object-position: 45% 65%; }
     .title, .sub { margin-left: 0; }
-    .steps { grid-template-columns: 1fr; }
-    .steps li + li { border-left: 0; border-top: 1px solid rgb(255 255 255 / .14); }
-    .steps li { padding: .8rem 1rem; }
+    .steps { grid-template-columns: 1fr; gap: 1.1rem; }
+
     .dock { padding-top: 3rem; }
     .hero { height: auto; min-height: min(100svh - 100px, 760px); display: flex; align-items: flex-end; }
     .dock { position: relative; width: 100%; }
