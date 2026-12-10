@@ -46,3 +46,4 @@
 - 09 DEC 2026: Join steps lose the box: three columns straight on the picture (same buttons and captions).
 - 09 DEC 2026: Hero server address styled like the other stone buttons (same bevel, height and text line; no clipped corners), player count under it; checked at 75% and 80% zoom.
 - 09 DEC 2026: Home below the hero is one column: intro, a row of three links (Tournaments, Gym league, World archive), then News; the World archive side panel is gone.
+- 10 DEC 2026: DRAFT (branch drafts/2026-12-10, not on main): news "Official Doubles UU tournament on Saturday, 12 DEC"; replaces the drafts/2026-12-07..09 two-tournament post now that the Little Cup is over (results already posted).
