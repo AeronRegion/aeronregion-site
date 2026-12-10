@@ -27,7 +27,7 @@ Loosely modeled on hermitcraft.com: world downloads, tournaments, server info, n
 - Button order is the same everywhere (Grant, 05 DEC 2026): tabs …, dark mode, Aeron Region | ARdex | Events (fixed widths 142 / 94 / 98px on screen, `data-s`; the current site is a filled button), then a 132px right slot holding the account menu on all three (person icon + "Sign in ▾", or Minecraft head + name ▾; left-aligned so every gap is 20px). Phones hide the current site's button. On the main site's phone row 1 that means: name, dark mode, ARdex, Events, account icon. Discord is in the footer.
 
 ## Content rules
-- Main server IP: ar.minecraft.best (src/config/site.ts). The home hero holds the join path (modpack, address, Discord, Store); keep it above the fold at 402x874 and 360px.
+- Main server IP: ar.minecraft.best (src/config/site.ts). The home page is a Minecraft-style server list (Grant, 10 DEC 2026): main server row (pack, player count, copy address; on phones also Discord + Store), experimental row (never its address), world archive row, then block buttons and a News | Compete board. The join path (modpack, address, Discord, Store) stays above the fold at 402x874 and 360px. Trailer clips for the background go in mainServer.clips.
 - Menu: Home, News, Play, Compete, Shop (Grant overhaul 09 DEC 2026). Never put the experimental server's raw IP/host in source or HTML; it has no live status.
 - Experimental server: ar-2.minecraft.best. Request access via Discord only.
   Not whitelisted, not publicly advertised. Keep it low-key on the site.

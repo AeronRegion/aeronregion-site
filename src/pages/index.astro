@@ -3,66 +3,95 @@ import Base from '../layouts/Base.astro';
 import ServerStatus from '../components/ServerStatus.astro';
 import NewsList from '../components/NewsList.astro';
 import Icon from '../components/Icon.astro';
-import { site, mainServer, socials, stores } from '../config/site';
+import { site, mainServer, experimental, socials, stores } from '../config/site';
+import { seasons } from '../config/league';
+import { tournaments, brackets } from '../config/tournaments';
+import { worlds } from '../config/worlds';
 import { posts } from '../lib/news';
+import { face } from '../lib/skins';
 const latest = posts.slice(0, 4);
 const discord = socials.find((s) => s.icon === 'discord')!;
+const season = seasons.find((s) => s.status === 'current') ?? seasons[0];
+const world = worlds.find((w) => w.available);
+const cup = tournaments[0];
+const faces = new Map(await Promise.all([season.champion.ign, ...season.elite4.map((e) => e.ign)].map(async (n) => [n, await face(n, 40)] as const)));
+const clips = mainServer.clips ?? [];
 ---
 <Base title="Cobbleverse Minecraft server and community" raw description={`Aeron Region is a Cobblemon and Cobbleverse Minecraft community: join the server at ${mainServer.ip}, play in the gym league and tournaments, and download past worlds.`}>
-  <!-- HERO: the community screenshot, with the name floating above the crowd like a nametag. The join path sits on the picture so it is visible without scrolling. -->
-  <section class="hero" id="join">
-    <img class="shot" src="/images/hero-960.webp" srcset="/images/hero-960.webp 960w, /images/hero-1280.webp 1280w, /images/hero.webp 1920w" sizes="100vw" width="1920" height="1017" alt="Aeron Region players gathered in the cherry-blossom town" fetchpriority="high" decoding="async" />
-    <div class="dock">
-      <div class="wrap">
-        <h1 class="title"><span class="nametag">{site.name}</span></h1>
-        <p class="sub"><span class="nametag">{site.tagline}</span></p>
+  <!-- HOME = Minecraft's Multiplayer screen (Grant, 10 DEC 2026, concept "server-list home"): the servers as rows over the
+       darkened community screenshot (or looping trailer clips once they're in site.ts), a grid of block buttons, then News | Compete. -->
+  <section class="screen" id="join" aria-labelledby="home-title">
+    <img class="shot" src="/images/hero-960.webp" srcset="/images/hero-960.webp 960w, /images/hero-1280.webp 1280w, /images/hero.webp 1920w" sizes="100vw" width="1920" height="1017" alt="" fetchpriority="high" decoding="async" />
+    {clips.length > 0 && <div class="clips" aria-hidden="true">{clips.map((c, i) => (
+      <video class:list={['clip', { on: i === 0 }]} muted playsinline preload={i === 0 ? 'auto' : 'none'} poster={c.poster} data-i={i}>
+        {c.webm && <source src={c.webm} type="video/webm" />}<source src={c.mp4} type="video/mp4" />
+      </video>))}</div>}
+    <div class="wrap in">
+      <h1 id="home-title">{site.name}</h1>
+      <p class="lead">{site.tagline}. Pick a server, copy the address, and add it in Minecraft's Multiplayer screen.</p>
+
+      <ul class="list" aria-label="Servers">
+        <li class="row sel">
+          <img class="ic" src="/images/icon-96.png" alt="" width="72" height="72" />
+          <div class="txt">
+            <p class="nm">{mainServer.name} <small>Main server</small></p>
+            <p class="motd"><span class="pk">{mainServer.pack} {mainServer.packVersion}</span> <span class="g">· {mainServer.loader}</span><br /><span class="y">Gym League {season.name} is on.</span> Tournaments most weekends.</p>
+            <p class="packs">Modpack: <a href={mainServer.modrinth} target="_blank" rel="noopener">Modrinth</a> · <a href={mainServer.curseforge} target="_blank" rel="noopener">CurseForge</a></p>
+            {/* phones: Discord + Store here too, so the whole join path is above the fold at 402x874 and 360px */}
+            <p class="packs ph"><a href={discord.href} target="_blank" rel="noopener">Join the Discord</a> · <a href={stores[0].href} target="_blank" rel="noopener">Store</a></p>
+          </div>
+          <div class="right"><ServerStatus ip={mainServer.ip} statusHost={mainServer.statusHost} /></div>
+        </li>
+        <li class="row">
+          <img class="ic" src="/images/worlds/atm10-sky.webp" alt="" width="72" height="72" loading="lazy" />
+          <div class="txt">
+            <p class="nm">{experimental.name} <small>Second server, by request</small></p>
+            <p class="motd"><span class="pk">{experimental.current.name} {experimental.current.version}</span> <span class="g">· {experimental.current.loader}</span><br />The pack rotates about monthly by community poll.</p>
+          </div>
+          <div class="right"><a class="lock" href="/experimental/">Ask for access in Discord <span aria-hidden="true">→</span></a></div>
+        </li>
+        {world && <li class="row">
+          <img class="ic" src={world.image ?? '/images/icon-96.png'} alt="" width="72" height="72" loading="lazy" />
+          <div class="txt">
+            <p class="nm">World archive <small>Singleplayer downloads</small></p>
+            <p class="motd">{world.label} <span class="g">· {world.mc}{world.size ? ` · ${world.size}` : ''}</span><br /><span class="g">Past worlds, ready to open in singleplayer.</span></p>
+          </div>
+          <div class="right"><a class="lock" href="/worlds/">Browse worlds <span aria-hidden="true">→</span></a></div>
+        </li>}
+      </ul>
+
+      <div class="btns">
+        <a class="block stone" href={mainServer.modrinth} target="_blank" rel="noopener">Modrinth pack</a>
+        <a class="block stone" href={mainServer.curseforge} target="_blank" rel="noopener">CurseForge pack</a>
+        <a class="block wide" href={discord.href} target="_blank" rel="noopener"><Icon name="discord" size={18} /> Join the Discord</a>
+        {stores.map((s) => <a class="block stone" href={s.href} target="_blank" rel="noopener"><Icon name="cart" size={18} /> {s.label.replace(/ Store$/, ' store').replace('Aeron Region store', 'Main store')}</a>)}
+        {mainServer.trailer && <a class="block stone wide" href="#trailer">Watch the trailer</a>}
       </div>
-      <div class="wrap">
-        <ol class="steps" aria-label="How to join">
-          <li>
-            <strong><span class="n" aria-hidden="true">1</span> Get the modpack</strong>
-            <span class="acts">
-              <a class="block stone" href={mainServer.modrinth} target="_blank" rel="noopener">Modrinth</a>
-              <a class="block stone" href={mainServer.curseforge} target="_blank" rel="noopener">CurseForge</a>
-            </span>
-            <span class="cap">{mainServer.pack} {mainServer.packVersion}, {mainServer.loader}</span>
-          </li>
-          <li>
-            <strong><span class="n" aria-hidden="true">2</span> Add the server</strong>
-            <ServerStatus ip={mainServer.ip} statusHost={mainServer.statusHost} />
-          </li>
-          <li>
-            <strong><span class="n" aria-hidden="true">3</span> Say hi in Discord</strong>
-            <span class="acts"><a class="block" href={discord.href} target="_blank" rel="noopener"><Icon name="discord" size={18} /> Join the Discord</a>
-            <a class="block stone" href={stores[0].href} target="_blank" rel="noopener"><Icon name="cart" size={18} /> Store</a></span>
-            <span class="cap">Events, giveaways and help</span>
-          </li>
-        </ol>
-        <p class="note">Not white-listed? The server is in maintenance. Check Discord.</p>
-      </div>
+      <p class="note">Not white-listed? The server is in maintenance. Check Discord.</p>
     </div>
   </section>
 
-  <!-- Below the hero (Grant, 09 DEC 2026: the two-column split looked awkward): one column, the intro with three plain links, then news -->
-  <section class="wrap home">
-    <p class="lede">{mainServer.pack} {mainServer.packVersion}, with a gym league, tournaments and a world archive. Apply for your own gym, challenge the league, or just build something nice with a community.</p>
-    <nav class="quick" aria-label="Explore">
-      <a href="/tournaments/"><Icon name="trophy" size={18} /> Tournaments</a>
-      <a href="/league/">Gym league</a>
-      <a href="/worlds/"><Icon name="download" size={18} /> World archive</a>
-    </nav>
-
-    {latest.length > 0 && (
-      <>
-        <h2>News</h2>
-        <NewsList posts={latest} />
-        <p><a href="/news/">All news</a></p>
-      </>
-    )}
-  </section>
+  <div class="wrap board">
+    {latest.length > 0 && <section>
+      <h2>News</h2>
+      <NewsList posts={latest} />
+      <p class="more"><a href="/news/">All news</a></p>
+    </section>}
+    <aside>
+      <h2>Compete</h2>
+      <h3><a href="/league/">Gym League, {season.name}</a></h3>
+      <a class="champ" href="/league/"><img src={faces.get(season.champion.ign)} alt="" width="40" height="40" /><span><b>{season.champion.ign}</b><small>Champion{season.champion.format ? ` · ${season.champion.format}` : ''}</small></span></a>
+      <ul class="e4">{season.elite4.map((e) => <li><img src={faces.get(e.ign)} alt="" width="28" height="28" loading="lazy" /><b>{e.ign}</b><span>{e.type}</span></li>)}</ul>
+      {cup && <>
+        <h3><a href="/tournaments/">Latest tournament: {cup.name}</a></h3>
+        <ol class="podium">{cup.podium.map((p) => <li><span class="pl">{p.place}</span>{p.player}</li>)}</ol>
+      </>}
+      <p class="more"><a href={brackets} target="_blank" rel="noopener"><Icon name="trophy" size={16} /> Sign up for the next one on AR Events</a></p>
+    </aside>
+  </div>
 
   {mainServer.trailer && (
-    <section class="wrap trailer">
+    <section class="wrap trailer" id="trailer">
       <h2>Official Trailer</h2>
       <div class="frame">
         <iframe src={mainServer.trailer} title="Aeron Region trailer" loading="lazy"
@@ -72,55 +101,89 @@ const discord = socials.find((s) => s.icon === 'discord')!;
   )}
 </Base>
 
+<script>
+  // Trailer clips: play one after another behind the server list; still image on reduced motion or data saver
+  const vids = [...document.querySelectorAll<HTMLVideoElement>('.clips .clip')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as any).connection?.saveData;
+  if (vids.length && !calm) {
+    let i = 0;
+    const play = (n: number) => { vids.forEach((v, k) => v.classList.toggle('on', k === n)); vids[n].preload = 'auto'; vids[n].currentTime = 0; vids[n].play().catch(() => {}); };
+    vids.forEach((v) => v.addEventListener('ended', () => { i = (i + 1) % vids.length; play(i); }));
+    play(0);
+  }
+</script>
+
 <style>
-  .hero { position: relative; height: min(86vh, 780px); min-height: 520px; overflow: hidden; background: var(--brick-deep); }
-  .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 65%; }
-  .dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 6rem 0 1.5rem;
-    background: linear-gradient(0deg, rgb(53 24 32 / .96) 0%, rgb(53 24 32 / .8) 45%, transparent 100%); }
-  .title { margin: 0 0 0 -.3em; font-size: clamp(2.6rem, 7.5vw, 5.6rem); font-weight: 400; }
-  .title .nametag, .sub .nametag { background: rgb(0 0 0 / .55); text-shadow: 3px 3px 0 rgb(0 0 0 / .5); }
-  .title .nametag { padding: .02em .3em .08em; }
-  .sub { margin: .6rem 0 1.4rem -.45em; font-size: clamp(1.3rem, 2.6vw, 1.9rem); }
-  .sub .nametag { padding: .1em .45em .15em; font-family: var(--font-ui); font-weight: 700; }
-  /* Join steps (09 DEC 2026): no box, straight on the picture; three equal steps with the same rhythm: title, one row of buttons, a small caption */
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 1rem 3rem; justify-content: start; }
-  .steps li { display: flex; flex-direction: column; gap: .55rem; padding: 0; min-width: 0; }
-  .steps strong { display: flex; align-items: center; gap: .55rem; font-family: var(--font-ui); color: #fff; font-size: 1.02rem; }
-  .steps .n { flex: none; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; background: var(--blossom); color: var(--ink); border: 2px solid #000; font-weight: 800; font-size: .85rem; }
-  .steps .acts { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .steps .block { font-size: .95rem; padding: .4rem .85rem; min-height: 44px; display: inline-flex; align-items: center; gap: .4rem; }
-  .steps .cap { font-size: .85rem; color: var(--on-brick-soft); }
-  /* server step: the address button sits in the button row, the live player count becomes its caption */
-  .steps :global(.status) { display: grid; grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: .55rem .45rem; clip-path: none; background: none; padding: 0; font-size: .85rem; font-weight: 400; color: var(--on-brick-soft); }
-  .steps :global(.status .ip) { grid-column: 1 / -1; justify-content: space-between; line-height: inherit; font-family: var(--font-ui); gap: .7rem; font-size: .95rem; font-weight: 700; padding: .4rem .85rem; min-height: 44px; color: #2e1a20; background: #b9aaa6; border: 2px solid var(--ink); box-shadow: inset 3px 3px 0 rgb(255 255 255 / .45), inset -3px -3px 0 rgb(0 0 0 / .22); }
-  .steps :global(.status .ip:hover) { background: #cbbdb9; outline: 2px solid #fff; outline-offset: -4px; }
-  .steps :global(.status .ip:active) { box-shadow: inset -3px -3px 0 rgb(255 255 255 / .35), inset 3px 3px 0 rgb(0 0 0 / .25); }
-  .steps :global(.status .ip:focus-visible) { outline: 2px solid #2563eb; outline-offset: 2px; }
+  /* ── The Multiplayer screen ── */
+  .screen { position: relative; overflow: hidden; background: var(--brick-deep); padding: 2.4rem 0 2.2rem; }
+  .shot, .clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+  .clips .clip { opacity: 0; transition: opacity .8s; }
+  .clips .clip.on { opacity: 1; }
+  .screen::after { content: ''; position: absolute; inset: 0; background: rgb(30 12 17 / .76); }
+  .in { position: relative; z-index: 1; }
+  .screen h1 { color: #fff; text-align: center; font-size: clamp(2rem, 4.6vw, 2.9rem); margin: 0; text-shadow: 3px 3px 0 rgb(0 0 0 / .5); }
+  .lead { color: var(--on-brick-soft); text-align: center; margin: .35rem auto 1.3rem; max-width: 60ch; font-size: 1rem; }
+  .list { list-style: none; max-width: 840px; margin: 0 auto; padding: .45rem; background: rgb(0 0 0 / .45); border-top: 2px solid #000; border-bottom: 2px solid #000; }
+  .row { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: .55rem .7rem; border: 2px solid transparent; color: var(--on-brick); }
+  .row + .row { margin-top: .25rem; }
+  .row.sel { border-color: #c9c9c9; background: rgb(0 0 0 / .3); }
+  .row:not(.sel):hover { border-color: #8f8f8f; }
+  .ic { width: 72px; height: 72px; object-fit: cover; border: 2px solid #000; image-rendering: pixelated; }
+  .row p { margin: 0; }
+  .nm { font-family: var(--font-ui); font-weight: 700; color: #fff; font-size: 1.08rem; }
+  .nm small { font-weight: 400; color: var(--on-brick-soft); font-size: .82rem; margin-left: .45rem; }
+  .motd { font-size: .93rem; line-height: 1.45; margin-top: .1rem !important; }
+  .motd .pk { color: #f2a7c3; } .motd .y { color: #f3d36b; } .motd .g { color: #b3a3a5; }
+  .packs { font-size: .85rem; color: #b3a3a5; margin-top: .15rem !important; }
+  .packs a, .lock { color: #fff; font-weight: 700; }
+  .packs a:hover, .lock:hover { color: var(--blossom); }
+  .right { justify-self: end; text-align: right; }
+  .ph { display: none; }
+  .right :global(.status) { background: none; padding: 0; justify-content: flex-end; font-size: .88rem; font-weight: 400; color: #d8d8d8; clip-path: none; }
+  .right :global(.status .ip) { font-size: .95rem; font-weight: 700; }
+  .lock { font-family: var(--font-ui); font-size: .92rem; }
+  .btns { max-width: 840px; margin: 1rem auto 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+  .btns .block { justify-content: center; text-align: center; min-height: 44px; font-size: .95rem; padding: .4rem .7rem; display: flex; align-items: center; gap: .4rem; }
+  .btns .wide { grid-column: span 2; }
+  .note { max-width: 840px; margin: .75rem auto 0; color: var(--on-brick-soft); font-size: .86rem; text-align: center; }
 
-  .steps :global(.status .dot) { width: 8px; height: 8px; }
-  .steps :global(.status:not(.online):not(.offline) .dot) { display: none; }
-  .note { margin: .9rem 0 0; font-size: .88rem; color: var(--on-brick-soft); max-width: 70ch; }
-
-
-
-  .home { margin-top: 3rem; }
-  .home > * { max-width: 760px; }
-  .lede { font-size: 1.3rem; line-height: 1.5; margin: 0; }
-  .quick { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 1.1rem 0 0; }
-  .quick a { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--font-ui); font-weight: 700; padding: .35rem 0; }
-  .home h2 { margin-top: 2.6rem; }
-  .trailer { margin-top: 4rem; }
+  /* ── Below: News | Compete ── */
+  .board { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 3rem; margin-top: 2.6rem; }
+  .board h2 { font-size: 1.5rem; padding-bottom: .45rem; border-bottom: 2px solid var(--ink); margin-bottom: .2rem; }
+  .board h3 { font-size: 1rem; margin: 1rem 0 .45rem; }
+  .board h3 a { color: var(--ink); }
+  .more { margin: .8rem 0 0; }
+  .more a { display: inline-flex; align-items: center; gap: .4rem; }
+  .champ { display: flex; gap: .75rem; align-items: center; padding: .6rem; background: var(--brick-deep); color: var(--on-brick); border: 2px solid #000; }
+  .champ:hover { color: #fff; outline: 2px solid #fff; outline-offset: -4px; }
+  .champ img { width: 40px; height: 40px; border: 2px solid #000; image-rendering: pixelated; background: #7a5a4e; }
+  .champ b { color: #fff; display: block; }
+  .champ small { display: block; color: var(--on-brick-soft); font-size: .82rem; font-weight: 400; }
+  .e4 { list-style: none; margin: 0; padding: 0; }
+  .e4 li { display: grid; grid-template-columns: 28px 1fr auto; gap: .6rem; align-items: center; padding: .35rem 0; border-bottom: 1px solid var(--petal-deep); font-size: .95rem; }
+  .e4 img { width: 28px; height: 28px; border: 2px solid var(--ink); image-rendering: pixelated; background: #7a5a4e; }
+  .e4 span { color: var(--ink-soft); font-size: .85rem; }
+  .podium { list-style: none; margin: 0; padding: 0; }
+  .podium li { display: flex; gap: .7rem; padding: .2rem 0; }
+  .podium .pl { width: 2.4rem; font-weight: 700; }
+  .trailer { margin-top: 3.5rem; }
   .frame { aspect-ratio: 16/9; border: 4px solid var(--ink); background: #000; }
   .frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
-  @media (max-width: 880px) {
-      .shot { object-position: 45% 65%; }
-    .title, .sub { margin-left: 0; }
-    .steps { grid-template-columns: 1fr; gap: 1.1rem; }
-
-    .dock { padding-top: 3rem; }
-    .hero { height: auto; min-height: min(100svh - 100px, 760px); display: flex; align-items: flex-end; }
-    .dock { position: relative; width: 100%; }
-    .sub { margin-bottom: 1rem; }
+  @media (max-width: 760px) {
+    .screen { padding: 1.2rem 0 1.4rem; }
+    .lead { font-size: .9rem; margin-bottom: .9rem; }
+    .list { padding: .25rem; }
+    .row { grid-template-columns: 52px minmax(0, 1fr); gap: .7rem; padding: .5rem; align-items: start; }
+    .ic { width: 52px; height: 52px; }
+    .ph { display: block; }
+    .nm small { display: block; margin: 0; }
+    .motd { font-size: .86rem; }
+    .right { grid-column: 1 / -1; justify-self: stretch; text-align: left; }
+    .right :global(.status) { justify-content: space-between; }
+    .row:not(.sel) .right { grid-column: 2; }
+    .btns { grid-template-columns: 1fr 1fr; }
+    .board { grid-template-columns: 1fr; gap: 2rem; }
   }
+  @media (prefers-reduced-motion: reduce) { .clips { display: none; } }
 </style>
