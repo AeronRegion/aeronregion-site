@@ -47,3 +47,5 @@
 - 09 DEC 2026: Hero server address styled like the other stone buttons (same bevel, height and text line; no clipped corners), player count under it; checked at 75% and 80% zoom.
 - 09 DEC 2026: Home below the hero is one column: intro, a row of three links (Tournaments, Gym league, World archive), then News; the World archive side panel is gone.
 - 10 DEC 2026: DRAFT (branch drafts/2026-12-10, not on main): news "Official Doubles UU tournament on Saturday, 12 DEC"; replaces the drafts/2026-12-07..09 two-tournament post now that the Little Cup is over (results already posted).
+- 10 DEC 2026: Reverted the Minecraft server-list home page (f60e336); home is back to the large hero image with the join steps (Grant: "revert back to the large image").
+- 11 DEC 2026: DRAFT (branch drafts/2026-12-11, not on main): Doubles UU post now lists Mega Latias as banned too (Grant, 10 DEC 2026); merged main into the draft.
