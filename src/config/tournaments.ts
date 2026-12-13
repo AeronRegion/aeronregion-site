@@ -37,6 +37,19 @@ export type Tournament = {
 // To add one: copy a block, put it at the top, and drop its bracket image in brackets/.
 export const tournaments: Tournament[] = [
   {
+    name: 'Official Doubles UU Tournament',
+    date: '2026-12-12',
+    format: 'Single elimination, Smogon Doubles UU 6v6',
+    players: 17,
+    bracket: '/images/tournaments/brackets/2026-12-12-doubles-uu.webp',
+    link: 'https://events.aeronregion.net/e/test-2/bracket',
+    podium: [
+      { place: '1st', player: 'Sub_humane' },
+      { place: '2nd', player: 'Astolfo_0OC' },
+      { place: '3rd', player: 'Sparklotix' },
+    ],
+  },
+  {
     name: 'AR Little Cup',
     date: '2026-12-09',
     format: 'Double elimination, Little Cup singles 6v6',
