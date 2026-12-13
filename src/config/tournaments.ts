@@ -10,6 +10,8 @@ export const challonge = 'https://challonge.com/communities/ARsmp';
 
 // Slideshow, shown in this order.
 export const slides = [
+  { src: '/images/tournaments/group-doubles-uu.webp', caption: 'Doubles UU players after the final' },
+  { src: '/images/tournaments/battle-doubles-uu-3.webp', caption: 'Doubles UU in the arena' },
   { src: '/images/tournaments/group-ar-little-cup.webp', caption: 'AR Little Cup players after the final' },
   { src: '/images/tournaments/group-1.webp', caption: 'Tournament night in the arena' },
   { src: '/images/tournaments/group-regionals-draw.webp', caption: 'The whole community, gathered for tournament day' },
@@ -36,6 +38,19 @@ export type Tournament = {
 // Newest first. The first entry is featured as the latest tournament.
 // To add one: copy a block, put it at the top, and drop its bracket image in brackets/.
 export const tournaments: Tournament[] = [
+  {
+    name: 'Doubles UU Tournament',
+    date: '2026-12-12',
+    format: 'Single elimination, Doubles UU 6v6, best of 3',
+    players: 17,
+    bracket: '/images/tournaments/brackets/2026-12-12-doubles-uu.webp',
+    link: 'https://events.aeronregion.net/e/test-2/bracket',
+    podium: [
+      { place: '1st', player: 'Sub_humane' },
+      { place: '2nd', player: 'Astolfo_0OC' },
+      { place: '3rd', player: 'Sparklotix' },
+    ],
+  },
   {
     name: 'AR Little Cup',
     date: '2026-12-09',
