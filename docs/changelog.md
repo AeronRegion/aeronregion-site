@@ -51,3 +51,4 @@
 - 14 DEC 2026: added public/packs/aeron-ui-v1.zip (minigame network resource pack: custom /play menu). Versioned file names: never overwrite a pack, add v2, v3 (servers pin its SHA-1).
 - 14 DEC 2026: public/packs/aeron-ui-v2.zip (menu glyph moved to its own font aeron:ui; vanilla unifont already claims U+E100 in the default font).
 - 14 DEC 2026: public/packs/aeron-ui-v3.zip (menu glyph on supplementary private-use codepoints; DeluxeMenus can't set a font).
+- 14 DEC 2026: public/packs/aeron-ui-v4.zip (menu background split into four 176x168 glyphs; font glyphs over 256 px don't load).
