@@ -53,3 +53,4 @@
 - 14 DEC 2026: public/packs/aeron-ui-v3.zip (menu glyph on supplementary private-use codepoints; DeluxeMenus can't set a font).
 - 14 DEC 2026: public/packs/aeron-ui-v4.zip (menu background split into four 176x168 glyphs; font glyphs over 256 px don't load).
 - 15 DEC 2026: DRAFT news post for the AR MonoColor Tournament (20 DEC 2026, Multi Battles, color draw).
+- 16 DEC 2026: DRAFT MonoColor post updated to the live event page (registration open, new rewards, one-week no-show ban, Baton Pass banned, sign-ups close at the start time; 10-pair cap no longer listed).
