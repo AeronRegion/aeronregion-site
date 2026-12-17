@@ -8,7 +8,7 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
-const PAGES = ['/', '/news/', '/tournaments/', '/league/', '/worlds/', '/experimental/', ...process.argv.slice(2)];
+const PAGES = ['/', '/news/', '/tournaments/', '/league/', '/worlds/', '/experimental/', '/mods/', ...process.argv.slice(2)];
 const W = 402, H = 874, PORT = 4499, DBG = 9399;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 

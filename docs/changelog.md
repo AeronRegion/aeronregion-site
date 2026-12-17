@@ -52,3 +52,4 @@
 - 14 DEC 2026: public/packs/aeron-ui-v2.zip (menu glyph moved to its own font aeron:ui; vanilla unifont already claims U+E100 in the default font).
 - 14 DEC 2026: public/packs/aeron-ui-v3.zip (menu glyph on supplementary private-use codepoints; DeluxeMenus can't set a font).
 - 14 DEC 2026: public/packs/aeron-ui-v4.zip (menu background split into four 176x168 glyphs; font glyphs over 256 px don't load).
+- 17 DEC 2026: New /mods page (Play menu): live custom server mods, one line each, and the BattleCam 1.2.5 client mod download (public/files/ar-battlecam.jar, stable name; size + sha256 on the page; /files/* cached 5 min). New BattleCam build: replace the jar and the cam block in src/pages/mods.astro.

@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { mainServer } from '../config/site';
+
+// Server mods: only what is live on the main server. Keep each line short and player-facing.
+// `text` is HTML (commands in <code>, escape < as &lt;).
+const serverMods: { name: string; cmd?: string; text: string }[] = [
+  { name: 'Rank menu', cmd: '/rank', text: 'Queue singles, doubles or VGC, check the leaderboard and claim rank rewards from one menu.' },
+  { name: 'Ranked bots', cmd: '/rank', text: 'Nobody in queue? Pick Bot battle and play an Easy, Normal or Hard bot for Elo. Bot Elo is capped per day and stops at 1500.' },
+  { name: 'VGC (Beta)', cmd: '/vgc queue', text: 'Doubles, bring 6 pick 4, level 50 with team preview. Ranked queue, or <code>/vgc challenge &lt;player&gt;</code> for a friendly.' },
+  { name: 'Rank alerts', text: 'A rank-up title on your screen when you reach a new rank.' },
+  { name: 'Battle timer', text: 'Turn timer for tournament battles, with a countdown when it\'s your move.' },
+  { name: 'Spawn alerts', cmd: '/alerts', text: 'Shiny, legendary and size alerts with a sound and glow, plus your own filters. <code>/checkspawns</code> shows spawn chances where you stand.' },
+  { name: 'Giveaways', cmd: '/giveaway', text: 'Give away the item in your hand (up to 5 prizes). Everyone joins with one click.' },
+  { name: 'Paintings', cmd: '/painting submit <link>', text: 'VIP perk. Turns an image into map art for item frames. Staff approve each one.' },
+  { name: 'Size variants', text: 'Wild Pokemon spawn anywhere from 0.75x to 1.35x size.' },
+  { name: 'Held items kept in PvP', text: 'Berries, gems and seeds aren\'t used up in ranked, VGC or challenges.' },
+  { name: 'Drop fixes', text: 'Klefki, Melmetal and Rayquaza drops are back. Meltan evolves again at level 70 holding an anvil.' },
+];
+
+// BattleCam download. When a new build ships: replace public/files/ar-battlecam.jar and update these three lines.
+const cam = {
+  version: '1.2.5',
+  bytes: 155390,
+  sha256: '4667afa0ec27fba69c9a48c54ee27c3863583fbd3d13810adaa5497fd9725d69',
+  href: '/files/ar-battlecam.jar',
+};
+const kb = Math.round(cam.bytes / 1024);
+---
+<Base title="Mods" description="Custom mods on the Aeron Region server, and the BattleCam client mod download.">
+  <section class="wrap head">
+    <h1>Mods</h1>
+    <p class="soft">Mods we made for Aeron Region. Server mods run on our end, so there's nothing to install. BattleCam is optional and goes in your own game.</p>
+  </section>
+
+  <section class="wrap cols">
+    <div>
+      <h2>Server mods</h2>
+      <ul class="mods">
+        {serverMods.map((m) => (
+          <li>
+            <div class="top"><strong>{m.name}</strong>{m.cmd && <code>{m.cmd}</code>}</div>
+            <p set:html={m.text} />
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <aside class="panel">
+      <p class="label">Client side, optional</p>
+      <h2>BattleCam</h2>
+      <p>Spectator camera for battles. Press <kbd>U</kbd> to cycle views that keep the battlers in frame (<kbd>Shift</kbd>+<kbd>U</kbd> goes back); the corner shows Cam n/17. There's also a catch camera for your own wild catches, off by default: bind Toggle catch camera in Controls.</p>
+      <a class="block" href={cam.href} download={`ar-battlecam-${cam.version}.jar`}><Icon name="download" size={18} /> Download {cam.version}</a>
+      <p class="meta">{kb} KB .jar<br />sha256 <code class="sha">{cam.sha256}</code></p>
+      <h3>Install</h3>
+      <ol>
+        <li>{mainServer.pack} {mainServer.packVersion} ({mainServer.loader}).</li>
+        <li>Drop the jar in your instance's <code>mods</code> folder.</li>
+        <li>Turn off any other battle camera mod.</li>
+      </ol>
+      <p class="soft">Client only. You don't need it to join.</p>
+    </aside>
+  </section>
+</Base>
+
+<style>
+  .head { padding-top: 3.5rem; }
+  .head p { max-width: 62ch; }
+  .cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 3.5rem; margin-top: 2rem; align-items: start; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; }
+  .mods { list-style: none; padding: 0; margin: 0; }
+  .mods li { padding: .75rem 0; border-top: 2px solid var(--ink); }
+  .mods li:last-child { border-bottom: 2px solid var(--ink); }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; }
+  .top strong { font-family: var(--font-ui); font-size: 1.1rem; }
+  .top code { color: var(--teal-ink); font-weight: 600; }
+  .mods p { margin: .15rem 0 0; max-width: 60ch; }
+  .panel { background: var(--brick); color: var(--on-brick); padding: 1.5rem; border: 2px solid #000; }
+  .panel h2 { color: #fff; margin-bottom: .6rem; }
+  .panel h3 { color: #fff; font-size: 1.1rem; margin: 1.4rem 0 .4rem; }
+  .panel .label { font-family: var(--font-ui); font-weight: 600; color: #7fd8ce; margin-bottom: .3rem; }
+  .panel .soft { color: var(--on-brick-soft); margin: .8rem 0 0; }
+  .panel ol { margin: 0; padding-left: 1.3rem; }
+  .panel code { background: rgb(0 0 0 / .32); padding: .05em .3em; }
+  .panel kbd { font-family: var(--font-ui); font-size: .85em; font-weight: 700; background: #b9aaa6; color: #2e1a20; border: 2px solid #000; padding: 0 .35em; }
+  .panel .block { width: 100%; justify-content: center; margin-top: .3rem; }
+  .meta { font-size: .85rem; color: var(--on-brick-soft); margin: .6rem 0 0; }
+  .sha { display: block; overflow-wrap: anywhere; color: var(--on-brick); margin-top: .15rem; }
+  @media (max-width: 820px) { .cols { grid-template-columns: 1fr; gap: 2.5rem; } }
+</style>

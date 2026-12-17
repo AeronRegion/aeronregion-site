@@ -67,6 +67,7 @@ export const nav: NavItem[] = [
     { label: 'How to join', href: '/#join', desc: 'Address, modpack, Discord' },
     { label: 'World downloads', href: '/worlds/', desc: 'Our past worlds to explore' },
     { label: 'Experimental server', href: '/experimental/', desc: 'Second server, by request' },
+    { label: 'Mods', href: '/mods/', desc: 'Our custom mods and BattleCam' },
   ] },
   { label: 'Compete', items: [
     { label: 'Tournaments', href: '/tournaments/', desc: 'Sign up, brackets and results' },

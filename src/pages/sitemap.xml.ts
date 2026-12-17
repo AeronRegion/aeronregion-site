@@ -2,7 +2,7 @@
 import { site } from '../config/site';
 import { posts } from '../lib/news';
 
-const pages = ['/', '/news/', '/tournaments/', '/league/', '/worlds/', '/experimental/'];
+const pages = ['/', '/news/', '/tournaments/', '/league/', '/worlds/', '/experimental/', '/mods/'];
 
 export function GET() {
   const urls = [
