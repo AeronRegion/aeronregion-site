@@ -1,6 +1,5 @@
 # Changelog
 
-- 17 DEC 2026: Mods page: added Snack meals (snack-meal-bridge 1.1.0, live on main).
 - 2026-11-26: Added CLAUDE.md with working rules and locked decisions; started docs/
 - 2026-11-27: Phones: header name shrinks instead of overlapping the buttons (360-375px screens), tabs stay on one row; League: Champion alone, Elite Four two per row, E4 badge squares on their own line; pages can't scroll sideways
 - 2026-11-28: Worlds: Prominence II world is downloadable (worlds/28NOV26 Prominence II.rar on R2, 9.8 GB); intro says .zip or .rar
@@ -54,3 +53,4 @@
 - 14 DEC 2026: public/packs/aeron-ui-v3.zip (menu glyph on supplementary private-use codepoints; DeluxeMenus can't set a font).
 - 14 DEC 2026: public/packs/aeron-ui-v4.zip (menu background split into four 176x168 glyphs; font glyphs over 256 px don't load).
 - 17 DEC 2026: New /mods page (Play menu): live custom server mods, one line each, and the BattleCam 1.2.5 client mod download (public/files/ar-battlecam.jar, stable name; size + sha256 on the page; /files/* cached 5 min). New BattleCam build: replace the jar and the cam block in src/pages/mods.astro.
+- 17 DEC 2026: Mods page: added Snack meals (snack-meal-bridge 1.1.0, live on main).
