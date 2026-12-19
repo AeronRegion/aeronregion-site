@@ -54,3 +54,4 @@
 - 14 DEC 2026: public/packs/aeron-ui-v4.zip (menu background split into four 176x168 glyphs; font glyphs over 256 px don't load).
 - 17 DEC 2026: New /mods page (Play menu): live custom server mods, one line each, and the BattleCam 1.2.5 client mod download (public/files/ar-battlecam.jar, stable name; size + sha256 on the page; /files/* cached 5 min). New BattleCam build: replace the jar and the cam block in src/pages/mods.astro.
 - 17 DEC 2026: Mods page: added Snack meals (snack-meal-bridge 1.1.0, live on main).
+- 19 DEC 2026: News: MonoColor Tournament (20 Dec) and Gym League Season 2 ending 24 Dec / Season 3 01 Jan 2027 (from Discord). Gym League shows Season 2's end date and a Season 3 note.

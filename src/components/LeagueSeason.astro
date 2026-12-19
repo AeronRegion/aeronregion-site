@@ -34,7 +34,8 @@ const ranked = [...season.standings].sort((x, y) =>
 ---
 <div class="season">
   <p class="dates">
-    {season.status === 'current' ? `Started ${fmt(season.start)}` : `${fmt(season.start)} to ${fmt(season.end!)}`}
+    {season.status === 'current' ? `Started ${fmt(season.start)}${season.end ? `, ends ${fmt(season.end)}` : ''}` : `${fmt(season.start)} to ${fmt(season.end!)}`}
+    {season.note && <span class="note">{season.note}</span>}
   </p>
 
   {season.victors.length > 0 && (
@@ -268,6 +269,7 @@ const ranked = [...season.standings].sort((x, y) =>
   .count strong { font-size: 1.2rem; }
   .where { font-family: var(--font-ui); font-weight: 600; font-size: .9rem; color: var(--teal-ink); text-align: right; }
   .legend { font-size: .9rem; margin-top: .6rem; }
+  .note { display: block; font-family: var(--font); font-weight: 600; color: var(--ink); margin-top: .3rem; }
   .rec { font-family: var(--font-ui); font-weight: 600; color: var(--ink); margin-left: .4rem; }
 
   .log summary { display: flex; align-items: baseline; gap: 1rem; cursor: pointer; list-style: none; }

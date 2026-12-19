@@ -20,6 +20,7 @@ export type Season = {
   status: 'current' | 'finished';
   start: string;         // YYYY-MM-DD
   end?: string;
+  note?: string;          // one line under the dates (e.g. when the next season starts)
   champion: Leader;
   elite4: Leader[];      // in order, E4 1 first
   groups: { name: string; note?: string; leaders: Leader[] }[];
@@ -41,6 +42,8 @@ export const seasons: Season[] = [
     name: 'Season 2',
     status: 'current',
     start: '2026-10-12',
+    end: '2026-12-24',
+    note: 'Season 3 starts 01 JAN 2027. Badges reset for the new season.',
     champion: { ign: 'Sparklotix', type: '???', format: 'VGC Bring 6, Pick 4' },
     elite4: [
       { ign: 'IgnacioWey', type: 'Royal Court', format: 'Singles 6v6' },
