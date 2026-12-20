@@ -80,7 +80,7 @@ export const tournaments: Tournament[] = [
   {
     name: 'Draw 2 Monotype Tournament',
     date: '2026-12-06',
-    format: 'Double elimination, monotype doubles (draw 2 types, keep 1), best of 3',
+    format: 'Double elimination, monotype doubles (draw 2 types, keep 1), round 1 best of 1, then best of 3',
     players: 12,
     bracket: '/images/tournaments/brackets/2026-12-06-draw-2-monotype.webp',
     link: 'https://aeron.tourneymon.eu/t/draw-2-monotype-tournament',
