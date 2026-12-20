@@ -32,12 +32,25 @@ export type Tournament = {
   playersLabel?: string;   // e.g. 'teams' for team events (default 'players')
   bracket: string;         // image in public/images/tournaments/brackets/
   podium: { place: string; player: string }[];
-  link?: string;           // the event's own bracket URL (events.aeronregion.net, or Challonge for older events)
+  link?: string;           // the event's own bracket URL (events.aeronregion.net, aeron.tourneymon.eu for Mondry's EU events, or Challonge for older events)
 };
 
 // Newest first. The first entry is featured as the latest tournament.
 // To add one: copy a block, put it at the top, and drop its bracket image in brackets/.
 export const tournaments: Tournament[] = [
+  {
+    name: 'National Dex RU Tournament',
+    date: '2026-12-19',
+    format: 'Single elimination, National Dex RU doubles (bring 6 pick 4), best of 3',
+    players: 6,
+    bracket: '/images/tournaments/brackets/2026-12-19-national-dex-ru.webp',
+    link: 'https://aeron.tourneymon.eu/t/national-dex-ru-tournament',
+    podium: [
+      { place: '1st', player: 'Sparklotix' },
+      { place: '2nd', player: 'Abdelara' },
+      { place: '3rd', player: 'ayfals' },
+    ],
+  },
   {
     name: 'Doubles UU Tournament',
     date: '2026-12-12',
@@ -62,6 +75,19 @@ export const tournaments: Tournament[] = [
       { place: '1st', player: 'Sparklotix' },
       { place: '2nd', player: 'Sub_humane' },
       { place: '3rd', player: 'Astolfo_0OC' },
+    ],
+  },
+  {
+    name: 'Draw 2 Monotype Tournament',
+    date: '2026-12-06',
+    format: 'Double elimination, monotype doubles (draw 2 types, keep 1), best of 3',
+    players: 12,
+    bracket: '/images/tournaments/brackets/2026-12-06-draw-2-monotype.webp',
+    link: 'https://aeron.tourneymon.eu/t/draw-2-monotype-tournament',
+    podium: [
+      { place: '1st', player: 'Boodiflake' },
+      { place: '2nd', player: 'Mondry' },
+      { place: '3rd', player: 'nttn' },
     ],
   },
   {
@@ -115,6 +141,19 @@ export const tournaments: Tournament[] = [
       { place: '1st', player: 'Team Ignition' },
       { place: '2nd', player: 'Five Nights At Trick Room' },
       { place: '3rd', player: 'Yin-Yang & idk man' },
+    ],
+  },
+  {
+    name: 'Europe Tournament',
+    date: '2026-11-14',
+    format: 'Double elimination, VGC Reg F doubles (bring 6 pick 4), best of 3',
+    players: 5,
+    bracket: '/images/tournaments/brackets/2026-11-14-europe.webp',
+    link: 'https://aeron.tourneymon.eu/t/europe-tournament',
+    podium: [
+      { place: '1st', player: 'Sergio123' },
+      { place: '2nd', player: 'Mondry' },
+      { place: '3rd', player: 'claririn' },
     ],
   },
   {

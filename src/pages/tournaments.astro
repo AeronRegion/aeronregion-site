@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 import { socials } from '../config/site';
 import { brackets, slides, tournaments } from '../config/tournaments';
 import { dayMonth, year, toDate } from '../lib/dates';
-const linkLabel = (url: string) => (url.includes('challonge.com') ? 'See it on Challonge' : 'See the bracket');
+const linkLabel = (url: string) => (url.includes('challonge.com') ? 'See it on Challonge' : url.includes('tourneymon.eu') ? 'See it on tourneymon' : 'See the bracket');
 const discord = socials.find((s) => s.icon === 'discord')!;
 const [latest, ...past] = tournaments;
 const meta = (t: typeof latest) => `${t.format}, ${t.players} ${t.playersLabel ?? 'players'}`;
@@ -46,7 +46,7 @@ const meta = (t: typeof latest) => `${t.format}, ${t.players} ${t.playersLabel ?
 
   {past.length > 0 && (
     <section class="wrap history">
-      <h2>Previous official tournaments</h2>
+      <h2>Previous tournaments</h2>
       <ul>
         {past.map((t) => (
           <li>
