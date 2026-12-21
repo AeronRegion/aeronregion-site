@@ -56,3 +56,4 @@
 - 17 DEC 2026: Mods page: added Snack meals (snack-meal-bridge 1.1.0, live on main).
 - 19 DEC 2026: News: MonoColor Tournament (20 Dec) and Gym League Season 2 ending 24 Dec / Season 3 01 Jan 2027 (from Discord). Gym League shows Season 2's end date and a Season 3 note.
 - 19 DEC 2026: Tournaments: added Mondry's tourneymon events (National Dex RU 19 Dec, Draw 2 Monotype 06 Dec, Europe Tournament 14 Nov) with brackets; news post for the National Dex RU results.
+- 20 DEC 2026: Tournaments: MonoColor Tournament results (Noibby & IgnacioWey) with bracket; results post.

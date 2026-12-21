@@ -39,6 +39,20 @@ export type Tournament = {
 // To add one: copy a block, put it at the top, and drop its bracket image in brackets/.
 export const tournaments: Tournament[] = [
   {
+    name: 'AR MonoColor Tournament',
+    date: '2026-12-20',
+    format: 'Single elimination, MonoColor multi battles (4 each, 8 per side)',
+    players: 7,
+    playersLabel: 'teams',
+    bracket: '/images/tournaments/brackets/2026-12-20-monocolor.webp',
+    link: 'https://events.aeronregion.net/e/color-test/bracket',
+    podium: [
+      { place: '1st', player: 'Noibby & IgnacioWey' },
+      { place: '2nd', player: 'CatLoverSSB & Volt0017' },
+      { place: '3rd', player: 'Sparklotix & Astolfo_0OC' },
+    ],
+  },
+  {
     name: 'National Dex RU Tournament',
     date: '2026-12-19',
     format: 'Single elimination, National Dex RU doubles (bring 6 pick 4), best of 3',
