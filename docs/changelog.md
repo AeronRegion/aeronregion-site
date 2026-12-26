@@ -58,3 +58,4 @@
 - 19 DEC 2026: Tournaments: added Mondry's tourneymon events (National Dex RU 19 Dec, Draw 2 Monotype 06 Dec, Europe Tournament 14 Nov) with brackets; news post for the National Dex RU results.
 - 20 DEC 2026: Tournaments: MonoColor Tournament results (Noibby & IgnacioWey) with bracket; results post.
 - 23 DEC 2026: News: AR Natdex RU preview (Sunday 27 Dec, 19:00 UTC, host Noibby; from the AR Events page). Draft, not on main.
+- 26 DEC 2026: Draft AR Natdex RU preview: host ban list updated to the 19 Pokémon now on the event page (was Ogerpon only). Draft, not on main.
