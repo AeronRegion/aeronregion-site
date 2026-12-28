@@ -15,6 +15,6 @@ image: /images/tournaments/arena-stands.webp
 - Leaders and the Elite Four won't know which Pokemon you're bringing. VGC gyms still have team preview.
 - Beat the Champion and you get 1 shiny Legendary roll and a Season 3 Discord tag.
 
-Battles start **10 JAN 2027**. The projected end is 28 FEB 2027.
+Battles start **10 JAN 2027**. The season runs about 2 months.
 
 Read the [Season 3 rules](/docs/AR_Gym_League_S3.pdf). Leaders, types and formats get added once they're picked. Questions? Ask in Discord.

@@ -21,6 +21,7 @@ export type Season = {
   status: 'upcoming' | 'current' | 'finished';
   start: string;         // YYYY-MM-DD
   end?: string;
+  length?: string;       // shown for an upcoming season instead of an end date
   note?: string;          // one line under the dates (e.g. when the next season starts)
   champion: Leader;
   elite4: Leader[];      // in order, E4 1 first
@@ -55,7 +56,7 @@ export const seasons: Season[] = [
     name: 'Season 3',
     status: 'upcoming',
     start: '2027-01-10',
-    end: '2027-02-28',
+    length: 'about 2 months', // no end date shown (Grant, 27 DEC 2026)
     note: 'Gyms and the Elite Four are taken in order. No groups or team pools this season: bring any 6 legal Pokemon.',
     champion: { ign: 'Sparklotix', type: 'Champion', format: 'VGC Bring 6, Pick 4' },
     elite4: [open(''), open(''), open(''), open('')],

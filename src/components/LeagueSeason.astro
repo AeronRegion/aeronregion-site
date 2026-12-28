@@ -34,7 +34,7 @@ const ranked = [...season.standings].sort((x, y) =>
 ---
 <div class="season">
   <p class="dates">
-    {season.status === 'upcoming' ? `Starts ${fmt(season.start)}, projected end ${fmt(season.end!)}` : season.status === 'current' ? `Started ${fmt(season.start)}${season.end ? `, ends ${fmt(season.end)}` : ''}` : `${fmt(season.start)} to ${fmt(season.end!)}`}
+    {season.status === 'upcoming' ? `Starts ${fmt(season.start)}${season.length ? `, runs ${season.length}` : ''}` : season.status === 'current' ? `Started ${fmt(season.start)}${season.end ? `, ends ${fmt(season.end)}` : ''}` : `${fmt(season.start)} to ${fmt(season.end!)}`}
     {season.note && <span class="note">{season.note}</span>}
   </p>
 
