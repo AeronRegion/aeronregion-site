@@ -12,7 +12,7 @@
 /files/*
   Cache-Control: public, max-age=300
 /docs/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=300
 /favicon-*
   Cache-Control: public, max-age=2592000
 /robots.txt

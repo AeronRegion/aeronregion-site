@@ -13,7 +13,7 @@ const discord = socials.find((s) => s.icon === 'discord')!;
     <p class="intro">Eight monotype gyms, four Elite Four members, and one Champion. Earn every badge, beat the Elite Four, then take down the Champion to clear the league. Rosters and standings for every season are below.</p>
     <div class="actions">
       {applyOpen && <a class="block" data-closes={applications.closes} href={applications.href} target="_blank" rel="noopener">{applications.label}</a>}
-      <a class="block stone" href={resources[0].href} target="_blank" rel="noopener"><Icon name="download" size={18} /> Season 3 rules (draft)</a>
+      <a class="block stone" href={resources[0].href} target="_blank" rel="noopener"><Icon name="download" size={18} /> Season 3 rules</a>
       <a class="block stone" href={discord.href} target="_blank" rel="noopener"><Icon name="discord" size={18} /> Questions? Ask in Discord</a>
     </div>
     {applyOpen && <p class="soft apply" data-closes={applications.closes}>{applications.note}</p>}

@@ -17,4 +17,4 @@ image: /images/tournaments/arena-stands.webp
 
 Battles start **10 JAN 2027**. The projected end is 28 FEB 2027.
 
-Read the [draft rules](/docs/AR_Gym_League_S3_v1.0_draft.pdf) and tell staff what you think in Discord before the season starts.
+Read the [Season 3 rules](/docs/AR_Gym_League_S3.pdf). Leaders, types and formats get added once they're picked. Questions? Ask in Discord.

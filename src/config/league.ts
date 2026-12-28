@@ -40,7 +40,8 @@ export const applications = {
 };
 
 export const resources = [
-  { label: 'Season 3 rules (draft for review)', href: '/docs/AR_Gym_League_S3_v1.0_draft.pdf', note: 'PDF' },
+  // same file name for every Season 3 version, so shared links always open the latest one
+  { label: 'Season 3 rules (v1.0)', href: '/docs/AR_Gym_League_S3.pdf', note: 'PDF' },
   { label: 'Season 2 rules (v1.4)', href: '/docs/AR_Gym_League_S2_v1.4.pdf', note: 'PDF' },
   { label: 'Season 1 rules (v1.7)', href: '/docs/AR_Gym_League_S1_v1.7.pdf', note: 'PDF' },
   { label: 'Smogon Ubers list', href: 'https://www.smogon.com/dex/sv/formats/uber/', note: 'Banned in Season 2, Pool 3' },
