@@ -57,3 +57,4 @@
 - 19 DEC 2026: News: MonoColor Tournament (20 Dec) and Gym League Season 2 ending 24 Dec / Season 3 01 Jan 2027 (from Discord). Gym League shows Season 2's end date and a Season 3 note.
 - 19 DEC 2026: Tournaments: added Mondry's tourneymon events (National Dex RU 19 Dec, Draw 2 Monotype 06 Dec, Europe Tournament 14 Nov) with brackets; news post for the National Dex RU results.
 - 20 DEC 2026: Tournaments: MonoColor Tournament results (Noibby & IgnacioWey) with bracket; results post.
+- 27 DEC 2026: Gym League Season 3: new tab (10 JAN 2027, open spots), Season 2 finished, draft rules PDF, Apply button on the league and home pages (`applications` in src/config/league.ts; hides itself after 03 JAN 2027), news post; Season 3 start date corrected from 01 JAN to 10 JAN.

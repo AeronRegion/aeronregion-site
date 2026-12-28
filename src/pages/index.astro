@@ -5,6 +5,7 @@ import NewsList from '../components/NewsList.astro';
 import Icon from '../components/Icon.astro';
 import { site, mainServer, socials, stores } from '../config/site';
 import { posts } from '../lib/news';
+import { applications } from '../config/league';
 const latest = posts.slice(0, 4);
 const discord = socials.find((s) => s.icon === 'discord')!;
 ---
@@ -49,6 +50,7 @@ const discord = socials.find((s) => s.icon === 'discord')!;
     <nav class="quick" aria-label="Explore">
       <a href="/tournaments/"><Icon name="trophy" size={18} /> Tournaments</a>
       <a href="/league/">Gym league</a>
+      {Date.now() < Date.parse(applications.closes) && <a data-closes={applications.closes} href={applications.href} target="_blank" rel="noopener">{applications.label}</a>}
       <a href="/worlds/"><Icon name="download" size={18} /> World archive</a>
     </nav>
 
@@ -71,6 +73,10 @@ const discord = socials.find((s) => s.icon === 'discord')!;
     </section>
   )}
 </Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-closes]').forEach((el) => { el.hidden = Date.now() >= Date.parse(el.dataset.closes!); });
+</script>
 
 <style>
   .hero { position: relative; height: min(86vh, 780px); min-height: 520px; overflow: hidden; background: var(--brick-deep); }
@@ -107,7 +113,8 @@ const discord = socials.find((s) => s.icon === 'discord')!;
   .home > * { max-width: 760px; }
   .lede { font-size: 1.3rem; line-height: 1.5; margin: 0; }
   .quick { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 1.1rem 0 0; }
-  .quick a { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--font-ui); font-weight: 700; padding: .35rem 0; }
+  .quick a[hidden] { display: none; }
+  .quick a:not([hidden]) { display: inline-flex; align-items: center; gap: .4rem; font-family: var(--font-ui); font-weight: 700; padding: .35rem 0; }
   .home h2 { margin-top: 2.6rem; }
   .trailer { margin-top: 4rem; }
   .frame { aspect-ratio: 16/9; border: 4px solid var(--ink); background: #000; }

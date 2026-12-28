@@ -3,24 +3,27 @@ import Base from '../layouts/Base.astro';
 import LeagueSeason from '../components/LeagueSeason.astro';
 import Icon from '../components/Icon.astro';
 import { socials } from '../config/site';
-import { seasons, resources } from '../config/league';
+import { seasons, resources, applications } from '../config/league';
+const applyOpen = Date.now() < Date.parse(applications.closes);
 const discord = socials.find((s) => s.icon === 'discord')!;
 ---
 <Base title="Gym League" description="The Aeron Region Gym League: monotype gyms, the Elite Four, and the Champion. Rosters, standings and results for every season.">
   <section class="wrap head">
     <h1>Gym League</h1>
-    <p class="intro">Fifteen monotype gyms, four Elite Four members, and one Champion. Earn every badge, beat the Elite Four, then take down the Champion to clear the league. Rosters and standings for every season are below.</p>
+    <p class="intro">Eight monotype gyms, four Elite Four members, and one Champion. Earn every badge, beat the Elite Four, then take down the Champion to clear the league. Rosters and standings for every season are below.</p>
     <div class="actions">
-      <a class="block" href={resources[0].href} target="_blank" rel="noopener"><Icon name="download" size={18} /> Season 2 rules</a>
-      <a class="block stone" href={discord.href} target="_blank" rel="noopener"><Icon name="discord" size={18} /> Submit your team in Discord</a>
+      {applyOpen && <a class="block" data-closes={applications.closes} href={applications.href} target="_blank" rel="noopener">{applications.label}</a>}
+      <a class="block stone" href={resources[0].href} target="_blank" rel="noopener"><Icon name="download" size={18} /> Season 3 rules (draft)</a>
+      <a class="block stone" href={discord.href} target="_blank" rel="noopener"><Icon name="discord" size={18} /> Questions? Ask in Discord</a>
     </div>
+    {applyOpen && <p class="soft apply" data-closes={applications.closes}>{applications.note}</p>}
   </section>
 
   <section class="wrap">
     <div class="tabs" role="tablist" aria-label="Seasons">
       {seasons.map((s, i) => (
         <button role="tab" type="button" id={`tab-${s.id}`} aria-controls={`panel-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
-          {s.name}{s.status === 'current' && <span class="live">Current</span>}
+          {s.name}{s.status === 'current' && <span class="live">Current</span>}{s.status === 'upcoming' && <span class="live">Next</span>}
         </button>
       ))}
     </div>
@@ -37,12 +40,14 @@ const discord = socials.find((s) => s.icon === 'discord')!;
       {resources.map((r) => (
         <li><a href={r.href} target="_blank" rel="noopener">{r.label}</a>{r.note && <span class="soft"> {r.note}</span>}</li>
       ))}
-      <li><a href={discord.href} target="_blank" rel="noopener">Aeron Region Discord</a><span class="soft"> Team submissions, challenges and announcements</span></li>
+      <li><a href={discord.href} target="_blank" rel="noopener">Aeron Region Discord</a><span class="soft"> Questions and announcements</span></li>
     </ul>
   </section>
 </Base>
 
 <script>
+  // applications close on their own, without a new build
+  document.querySelectorAll<HTMLElement>('[data-closes]').forEach((el) => { el.hidden = Date.now() >= Date.parse(el.dataset.closes!); });
   const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tabs [role=tab]')];
   const select = (t: HTMLButtonElement) => {
     tabs.forEach((x) => {
@@ -67,6 +72,8 @@ const discord = socials.find((s) => s.icon === 'discord')!;
   .head { padding-top: 3.5rem; padding-bottom: 1.5rem; }
   .intro { max-width: 60ch; font-size: 1.15rem; }
   .actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .actions [hidden] { display: none; }
+  .apply { margin: .8rem 0 0; }
   .tabs { display: flex; gap: .5rem; margin-bottom: 2rem; border-bottom: 4px solid var(--ink); }
   .tabs button {
     font-family: var(--font-ui); font-weight: 700; font-size: 1.1rem; cursor: pointer;
@@ -75,6 +82,13 @@ const discord = socials.find((s) => s.icon === 'discord')!;
   }
   .tabs button[aria-selected='true'] { background: var(--ink); color: var(--petal); }
   .live { font-size: .75rem; background: var(--teal); color: #2e1a20; padding: 0 .4rem; }
+  .tabs button { white-space: nowrap; }
+  @media (max-width: 480px) {
+    .tabs { gap: .35rem; }
+    .tabs button { font-size: .95rem; padding: .55rem .6rem; gap: .35rem; }
+    .live { padding: 0 .3rem; }
+  }
+  @media (max-width: 380px) { .tabs button { padding: .55rem .45rem; font-size: .92rem; } }
   .resources { margin-top: 4.5rem; }
   .resources ul { list-style: none; padding: 0; margin: 0; }
   .resources li { padding: .7rem 0; border-top: 2px solid var(--ink); }

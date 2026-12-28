@@ -5,6 +5,7 @@
 
 import { s2Matches } from '../data/s2-matches';
 
+// ign '' = open spot (shown as "Open spot")
 export type Leader = { ign: string; type: string; format?: string };
 // [date YYYY-MM-DD, gym type (or 'E4 1'..'E4 4', 'Champion'), challenger IGN, challenger won? 1 : 0]
 export type Match = [string, string, string, 0 | 1];
@@ -17,7 +18,7 @@ export type Challenger = {
 export type Season = {
   id: string;
   name: string;
-  status: 'current' | 'finished';
+  status: 'upcoming' | 'current' | 'finished';
   start: string;         // YYYY-MM-DD
   end?: string;
   note?: string;          // one line under the dates (e.g. when the next season starts)
@@ -30,20 +31,46 @@ export type Season = {
   standingsAsOf?: string;
 };
 
+// Season 3 leader applications. The Apply buttons (league page, home page) hide themselves after `closes`.
+export const applications = {
+  label: 'Apply for Season 3',
+  href: 'https://docs.google.com/forms/d/e/1FAIpQLSeQkCd9A9xi29ecJGX-Fb90VK96CHFI1Z4LzL58BsBANPXiYQ/viewform',
+  closes: '2027-01-04T05:00:00Z', // end of 03 JAN 2027, New York time
+  note: 'Gym leader and Elite Four applications close 03 JAN 2027. You need at least 1 week on the server.',
+};
+
 export const resources = [
+  { label: 'Season 3 rules (draft for review)', href: '/docs/AR_Gym_League_S3_v1.0_draft.pdf', note: 'PDF' },
   { label: 'Season 2 rules (v1.4)', href: '/docs/AR_Gym_League_S2_v1.4.pdf', note: 'PDF' },
   { label: 'Season 1 rules (v1.7)', href: '/docs/AR_Gym_League_S1_v1.7.pdf', note: 'PDF' },
-  { label: 'Smogon Ubers list', href: 'https://www.smogon.com/dex/sv/formats/uber/', note: 'Banned in Pool 3' },
+  { label: 'Smogon Ubers list', href: 'https://www.smogon.com/dex/sv/formats/uber/', note: 'Banned in Season 2, Pool 3' },
 ];
+
+const open = (type: string): Leader => ({ ign: '', type });
 
 export const seasons: Season[] = [
   {
+    id: 's3',
+    name: 'Season 3',
+    status: 'upcoming',
+    start: '2027-01-10',
+    end: '2027-02-28',
+    note: 'Gyms and the Elite Four are taken in order. No groups or team pools this season: bring any 6 legal Pokemon.',
+    champion: { ign: 'Sparklotix', type: 'Champion', format: 'VGC Bring 6, Pick 4' },
+    elite4: [open(''), open(''), open(''), open('')],
+    groups: [
+      { name: 'Gyms 1-4', leaders: [1, 2, 3, 4].map((n) => open(`Gym ${n}`)) },
+      { name: 'Gyms 5-8', note: 'All 8 badges unlocks the Elite Four', leaders: [5, 6, 7, 8].map((n) => open(`Gym ${n}`)) },
+    ],
+    victors: [],
+    standings: [],
+  },
+  {
     id: 's2',
     name: 'Season 2',
-    status: 'current',
+    status: 'finished',
     start: '2026-10-12',
     end: '2026-12-24',
-    note: 'Season 3 starts 01 JAN 2027. Badges reset for the new season.',
     champion: { ign: 'Sparklotix', type: '???', format: 'VGC Bring 6, Pick 4' },
     elite4: [
       { ign: 'IgnacioWey', type: 'Royal Court', format: 'Singles 6v6' },

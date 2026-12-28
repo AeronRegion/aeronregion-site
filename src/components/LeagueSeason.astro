@@ -25,16 +25,16 @@ const log = [...(season.matches ?? [])].reverse();
 const leaderOf = new Map(gyms.map((g) => [g.type, g.ign]));
 // draw every player's skin from their Mojang skin file, once, at build time
 const people = [...new Set([...season.victors, season.champion.ign, ...season.elite4.map((e) => e.ign),
-  ...gyms.map((g) => g.ign), ...season.standings.map((c) => c.ign)])];
+  ...gyms.map((g) => g.ign), ...season.standings.map((c) => c.ign)])].filter(Boolean);
 const faces = new Map(await Promise.all(people.map(async (n) => [n, await face(n, 48)] as const)));
-const bodies = new Map(await Promise.all([...season.victors, ...season.elite4.map((e) => e.ign)].map(async (n) => [n, await body(n, 80)] as const)));
+const bodies = new Map(await Promise.all([...season.victors, ...season.elite4.map((e) => e.ign)].filter(Boolean).map(async (n) => [n, await body(n, 80)] as const)));
 const champBody = await body(season.champion.ign, 96);
 const ranked = [...season.standings].sort((x, y) =>
   Number(!!y.champion) - Number(!!x.champion) || (y.e4 ?? 0) - (x.e4 ?? 0) || y.badges.length - x.badges.length);
 ---
 <div class="season">
   <p class="dates">
-    {season.status === 'current' ? `Started ${fmt(season.start)}${season.end ? `, ends ${fmt(season.end)}` : ''}` : `${fmt(season.start)} to ${fmt(season.end!)}`}
+    {season.status === 'upcoming' ? `Starts ${fmt(season.start)}, projected end ${fmt(season.end!)}` : season.status === 'current' ? `Started ${fmt(season.start)}${season.end ? `, ends ${fmt(season.end)}` : ''}` : `${fmt(season.start)} to ${fmt(season.end!)}`}
     {season.note && <span class="note">{season.note}</span>}
   </p>
 
@@ -65,11 +65,11 @@ const ranked = [...season.standings].sort((x, y) =>
       </figure>
       {season.elite4.map((e, i) => (
         <figure>
-          <img src={bodies.get(e.ign)} data-ign={e.ign} data-kind="body" alt="" width="80" height="160" loading="lazy" />
+          {e.ign ? <img src={bodies.get(e.ign)} data-ign={e.ign} data-kind="body" alt="" width="80" height="160" loading="lazy" /> : <span class="open body" aria-hidden="true">?</span>}
           <figcaption>
             <span class="role">Elite Four {i + 1}</span>
-            <span class="nametag">{e.ign}</span>
-            <TypeChip type={e.type} />
+            <span class="nametag">{e.ign || 'Open spot'}</span>
+            {e.ign && <TypeChip type={e.type} />}
             {e.format && <span class="fmt">{e.format}</span>}
           </figcaption>
         </figure>
@@ -85,10 +85,10 @@ const ranked = [...season.standings].sort((x, y) =>
         <ol>
           {g.leaders.map((l) => (
             <li>
-              <img src={faces.get(l.ign)} data-ign={l.ign} data-kind="face" alt="" width="40" height="40" loading="lazy" />
-              <span class="ign">{l.ign}</span>
-              <TypeChip type={l.type} />
-              <span class="fmt">{l.format}{rec.get(l.type) && <> <span class="rec" title="Leader record against challengers">{rec.get(l.type)![0]}W {rec.get(l.type)![1]}L</span></>}</span>
+              {l.ign ? <img src={faces.get(l.ign)} data-ign={l.ign} data-kind="face" alt="" width="40" height="40" loading="lazy" /> : <span class="open face" aria-hidden="true">?</span>}
+              <span class="ign">{l.ign || l.type}</span>
+              {l.ign && <TypeChip type={l.type} />}
+              <span class="fmt">{l.ign ? l.format : 'Open spot'}{rec.get(l.type) && <> <span class="rec" title="Leader record against challengers">{rec.get(l.type)![0]}W {rec.get(l.type)![1]}L</span></>}</span>
             </li>
           ))}
         </ol>
@@ -241,6 +241,10 @@ const ranked = [...season.standings].sort((x, y) =>
   .group li:last-child { border-bottom: 2px solid var(--ink); }
   .group li img { grid-row: 1 / span 2; image-rendering: pixelated; border: 2px solid var(--ink); }
   .ign { font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem; }
+  /* a spot with no leader yet */
+  .open { display: grid; place-items: center; border: 2px dashed var(--ink-soft); color: var(--ink-soft); font-family: var(--font-ui); font-weight: 700; }
+  .open.face { grid-row: 1 / span 2; width: 40px; height: 40px; }
+  .open.body { width: 72px; height: 144px; font-size: 1.6rem; }
   .group li .fmt { grid-column: 2 / span 2; }
 
   .table { border: 2px solid var(--ink); }
