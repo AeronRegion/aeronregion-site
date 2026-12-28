@@ -1,5 +1,6 @@
 // Season 2 battle log, from the league tracking sheet.
 // One line per battle: [date, gym type, challenger IGN, challenger won? 1 : 0]
+// Elite Four battles use 'E4 1' to 'E4 4'. Mclovin on the sheet is Coblettt (Grant, 27 DEC 2026).
 // To log a battle, add a line. Standings are worked out from this list.
 import type { Match } from '../config/league';
 
@@ -175,13 +176,23 @@ export const s2Matches: Match[] = [
   ['2026-11-08', 'Flying', 'IgnacioWey', 1],
   ['2026-11-09', 'Water', 'IgnacioWey', 0],
   ['2026-11-10', 'Normal', 'IgnacioWey', 1],
+  ['2026-11-10', 'E4 1', 'DinoBug7278', 0],
   ['2026-11-11', 'Ground', 'Erziika', 0],
+  ['2026-11-11', 'E4 1', 'DinoBug7278', 0],
   ['2026-11-12', 'Ghost', 'Erziika', 1],
+  ['2026-11-12', 'E4 1', 'DinoBug7278', 0],
+  ['2026-11-13', 'E4 1', 'DinoBug7278', 0],
+  ['2026-11-13', 'E4 1', 'DinoBug7278', 0],
+  ['2026-11-13', 'E4 1', 'DinoBug7278', 0],
   ['2026-11-14', 'Electric', 'Erziika', 1],
+  ['2026-11-14', 'E4 1', 'DinoBug7278', 0],
+  ['2026-11-14', 'E4 1', 'DinoBug7278', 0],
   ['2026-11-15', 'Fighting', 'Erziika', 1],
-  ['2026-11-17', 'Ground', 'Mclovin', 0],
-  ['2026-11-18', 'Ground', 'Mclovin', 0],
-  ['2026-11-19', 'Ground', 'Mclovin', 1],
+  ['2026-11-15', 'E4 1', 'DinoBug7278', 0],
+  ['2026-11-15', 'E4 1', 'DinoBug7278', 0],
+  ['2026-11-17', 'Ground', 'Coblettt', 0],
+  ['2026-11-18', 'Ground', 'Coblettt', 0],
+  ['2026-11-19', 'Ground', 'Coblettt', 1],
   ['2026-11-20', 'Fighting', 'Astolfo_0OC', 1],
   ['2026-11-20', 'Flying', 'Astolfo_0OC', 1],
   ['2026-11-20', 'Fighting', 'Jmmorfe', 0],
@@ -205,4 +216,16 @@ export const s2Matches: Match[] = [
   ['2026-12-05', 'Dragon', 'IgnacioWey', 0],
   ['2026-12-06', 'Ghost', 'Coblettt', 1],
   ['2026-12-08', 'Fairy', 'Coblettt', 1],
+  ['2026-12-10', 'Ice', 'IgnacioWey', 0],
+  ['2026-12-11', 'Psychic', 'Astolfo_0OC', 1],
+  ['2026-12-11', 'Ice', 'IgnacioWey', 0],
+  ['2026-12-11', 'Ice', 'Coblettt', 1],
+  ['2026-12-12', 'Dragon', 'Astolfo_0OC', 1],
+  ['2026-12-13', 'Normal', 'Astolfo_0OC', 0],
+  ['2026-12-14', 'Fairy', 'Astolfo_0OC', 1],
+  ['2026-12-15', 'Normal', 'Astolfo_0OC', 1],
+  ['2026-12-17', 'E4 1', 'Astolfo_0OC', 0],
+  ['2026-12-17', 'E4 1', 'Astolfo_0OC', 0],
+  ['2026-12-18', 'E4 1', 'Astolfo_0OC', 0],
+  ['2026-12-18', 'E4 1', 'Astolfo_0OC', 1],
 ];

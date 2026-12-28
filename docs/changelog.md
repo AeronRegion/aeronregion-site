@@ -59,3 +59,4 @@
 - 20 DEC 2026: Tournaments: MonoColor Tournament results (Noibby & IgnacioWey) with bracket; results post.
 - 27 DEC 2026: Gym League Season 3: new tab (10 JAN 2027, open spots), Season 2 finished, draft rules PDF, Apply button on the league and home pages (`applications` in src/config/league.ts; hides itself after 03 JAN 2027), news post; Season 3 start date corrected from 01 JAN to 10 JAN.
 - 27 DEC 2026: Gym League Season 3 rules v1.0 replace the draft at a fixed address, /docs/AR_Gym_League_S3.pdf (replace the file for every new version; the draft link redirects).
+- 27 DEC 2026: Gym League: Season 2 battle log finished from the league sheet (8 gym battles 10-15 DEC, 14 Elite Four battles vs IgnacioWey); Mclovin merged into Coblettt. Battle log fits phones (result under the challenger's name).
