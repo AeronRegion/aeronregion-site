@@ -62,3 +62,4 @@
 - 27 DEC 2026: Gym League: Season 2 battle log finished from the league sheet (8 gym battles 10-15 DEC, 14 Elite Four battles vs IgnacioWey); Mclovin merged into Coblettt. Battle log fits phones (result under the challenger's name).
 - 27 DEC 2026: Tournaments: AR Natdex RU results (Noibby, ScSmile_, crabkernel69) + bracket; results post.
 - 27 DEC 2026: Gym League Season 3: no end date; page, rules PDF and applications post now say it runs about 2 months (`length` in src/config/league.ts).
+- 29 DEC 2026: DRAFT news: AR Statmon Tourney preview (03 JAN 2027)
