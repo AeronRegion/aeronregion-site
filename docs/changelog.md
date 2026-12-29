@@ -63,3 +63,4 @@
 - 27 DEC 2026: Tournaments: AR Natdex RU results (Noibby, ScSmile_, crabkernel69) + bracket; results post.
 - 27 DEC 2026: Gym League Season 3: no end date; page, rules PDF and applications post now say it runs about 2 months (`length` in src/config/league.ts).
 - 29 DEC 2026: Tournaments slideshow: captions removed from every photo except "Come for the bracket, stay for the community" (Grant).
+- 29 DEC 2026: Gym League Season 3 rules v1.1 (Grant): challengers submit 16 Pokemon for the gyms and a new 16 for the Elite Four + Champion, Elite Four run types (not themes), restart any time by forfeiting badges. Rules PDF, league page note, news post.

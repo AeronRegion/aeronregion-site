@@ -42,7 +42,7 @@ export const applications = {
 
 export const resources = [
   // same file name for every Season 3 version, so shared links always open the latest one
-  { label: 'Season 3 rules (v1.0)', href: '/docs/AR_Gym_League_S3.pdf', note: 'PDF' },
+  { label: 'Season 3 rules (v1.1)', href: '/docs/AR_Gym_League_S3.pdf', note: 'PDF' },
   { label: 'Season 2 rules (v1.4)', href: '/docs/AR_Gym_League_S2_v1.4.pdf', note: 'PDF' },
   { label: 'Season 1 rules (v1.7)', href: '/docs/AR_Gym_League_S1_v1.7.pdf', note: 'PDF' },
   { label: 'Smogon Ubers list', href: 'https://www.smogon.com/dex/sv/formats/uber/', note: 'Banned in Season 2, Pool 3' },
@@ -57,7 +57,7 @@ export const seasons: Season[] = [
     status: 'upcoming',
     start: '2027-01-10',
     length: 'about 2 months', // no end date shown (Grant, 27 DEC 2026)
-    note: 'Gyms and the Elite Four are taken in order. No groups or team pools this season: bring any 6 legal Pokemon.',
+    note: 'Gyms and the Elite Four are taken in order. Submit up to 16 Pokemon for the gyms, then a new 16 for the Elite Four and Champion. You can restart at any time, but you forfeit your badges.',
     champion: { ign: 'Sparklotix', type: 'Champion', format: 'VGC Bring 6, Pick 4' },
     elite4: [open(''), open(''), open(''), open('')],
     groups: [
