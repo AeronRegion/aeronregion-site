@@ -38,6 +38,7 @@ Loosely modeled on hermitcraft.com: world downloads, tournaments, server info, n
 - YouTube: @AeronRegion
 - Dates are written "07 NOV 2026" (two-digit day; lib/dates.ts). Player names follow AR Events spelling.
 - Tournaments: sign-ups and brackets run on events.aeronregion.net (since 30 NOV 2026; past events stay on Challonge community "ARsmp"). New result = entry at top of src/config/tournaments.ts + bracket image in public/images/tournaments/brackets/ + a wrap-up post in src/content/news/ (tag Tournament).
+- Tournament slideshow photos have no captions, except "Come for the bracket, stay for the community" (Grant, 29 DEC 2026). New photos get `alt` only.
 
 ## Related
 - ARdex lives in its own repo (aeronregion-dex) at dex.aeronregion.net. The main site only links to it (menu label: "ARdex").

@@ -8,20 +8,20 @@
 export const brackets = 'https://events.aeronregion.net';
 export const challonge = 'https://challonge.com/communities/ARsmp';
 
-// Slideshow, shown in this order.
+// Slideshow, shown in this order. `alt` is for screen readers only; no captions on the photos except the one below (Grant, 29 DEC 2026).
 export const slides = [
-  { src: '/images/tournaments/group-doubles-uu.webp', caption: 'Doubles UU players after the final' },
-  { src: '/images/tournaments/battle-doubles-uu-3.webp', caption: 'Doubles UU in the arena' },
-  { src: '/images/tournaments/group-ar-little-cup.webp', caption: 'AR Little Cup players after the final' },
-  { src: '/images/tournaments/group-1.webp', caption: 'Tournament night in the arena' },
-  { src: '/images/tournaments/group-regionals-draw.webp', caption: 'The whole community, gathered for tournament day' },
-  { src: '/images/tournaments/battle-mildflames-alkan55.webp', caption: 'MildFlames vs Alkan55' },
-  { src: '/images/tournaments/group-3.webp', caption: 'Every finals ends with a photo. Be in the next one.' },
-  { src: '/images/tournaments/battle-rain.webp', caption: 'MartinH2403 vs Neenocks' },
-  { src: '/images/tournaments/group-2.webp', caption: 'A packed arena, cheering every match' },
-  { src: '/images/tournaments/battle-trick-room.webp', caption: 'Kazuhiro75 vs toim08' },
-  { src: '/images/tournaments/arena-stands.webp', caption: 'Front-row seats to every battle' },
-  { src: '/images/tournaments/group-pink-hall.webp', caption: 'Come for the bracket, stay for the community' },
+  { src: '/images/tournaments/group-doubles-uu.webp', alt: 'Doubles UU players after the final' },
+  { src: '/images/tournaments/battle-doubles-uu-3.webp', alt: 'Doubles UU in the arena' },
+  { src: '/images/tournaments/group-ar-little-cup.webp', alt: 'AR Little Cup players after the final' },
+  { src: '/images/tournaments/group-1.webp', alt: 'Tournament night in the arena' },
+  { src: '/images/tournaments/group-regionals-draw.webp', alt: 'The whole community, gathered for tournament day' },
+  { src: '/images/tournaments/battle-mildflames-alkan55.webp', alt: 'MildFlames vs Alkan55' },
+  { src: '/images/tournaments/group-3.webp', alt: 'Every finals ends with a photo. Be in the next one.' },
+  { src: '/images/tournaments/battle-rain.webp', alt: 'MartinH2403 vs Neenocks' },
+  { src: '/images/tournaments/group-2.webp', alt: 'A packed arena, cheering every match' },
+  { src: '/images/tournaments/battle-trick-room.webp', alt: 'Kazuhiro75 vs toim08' },
+  { src: '/images/tournaments/arena-stands.webp', alt: 'Front-row seats to every battle' },
+  { src: '/images/tournaments/group-pink-hall.webp', alt: 'Players gathered in the pink hall', caption: 'Come for the bracket, stay for the community' },
 ];
 
 export type Tournament = {

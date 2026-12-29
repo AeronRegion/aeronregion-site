@@ -1,14 +1,14 @@
 ---
 // Simple slideshow: arrows, dots, swipe (native scroll-snap), and a slow
 // auto-advance that pauses on hover/focus and is off for reduced-motion users.
-const { slides, label = 'Photos' } = Astro.props as { slides: { src: string; caption: string }[]; label?: string };
+const { slides, label = 'Photos' } = Astro.props as { slides: { src: string; alt: string; caption?: string }[]; label?: string };
 ---
 <section class="show" aria-roledescription="carousel" aria-label={label}>
   <div class="track" tabindex="0" data-scroll-ok>
     {slides.map((s, i) => (
       <figure class="slide" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
-        <img src={s.src} alt={s.caption} width="1600" height="800" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
-        <figcaption><span class="nametag">{s.caption}</span></figcaption>
+        <img src={s.src} alt={s.alt} width="1600" height="800" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+        {s.caption && <figcaption><span class="nametag">{s.caption}</span></figcaption>}
       </figure>
     ))}
   </div>
