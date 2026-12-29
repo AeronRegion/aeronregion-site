@@ -11,7 +11,7 @@ The next tournament is the **AR Statmon Tourney**, hosted by Noibby on **Sunday 
 - **Statmons:** pick one base stat (HP, Attack, Defense, Sp. Atk, Sp. Def or Speed). Every Pokémon on your team needs a base stat over 100 in it. For example, an Attack team only uses Pokémon with more than 100 base Attack.
 - **Format:** Singles, 6v6, in Showdown's [Statmons](https://dex.aeronregion.net/formats/sd-gen9statmons/) rules.
 - **Megas** are allowed when the base Pokémon is. A Mega needs the stat over 100 both before and after it Mega Evolves.
-- **Older Pokémon:** the host also allows 110 Pokémon from outside the regulation, like Aegislash, Ferrothorn and the Tapus.
+- **Older Pokémon:** the host also allows 110 Pokémon from outside the regulation, like Aegislash, Ferrothorn and the Tapus. They still need the base stat over 100.
 - **Closed team sheets:** opponents see your Pokémon, not your sets.
 
 The full rules, including banned moves, abilities and items, are on the [event page](https://events.aeronregion.net/e/statmon).
